@@ -2,14 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  * {
-    @apply border border-gray-200; /* fixed */
-  }
-  body {
-    @apply bg-gray-50 text-gray-900 antialiased;
-  }
-}
+
 
 @layer components {
   .btn-primary {

@@ -7,19 +7,23 @@ import DraftPage from './pages/DraftPage'
 import NewPostPage from './pages/NewPostPage'
 import BlogPreview from './pages/BlogPreview'
 import DraftPreview from './pages/DraftPreview'
+import Dashboard from './pages/dashboard'
+import AuthForm from './components/Auth-card/Auth-form'
 
 function App() {
   return (
     <BlogProvider>
       <div className="min-h-screen bg-gray-50">
         <Routes>
-          <Route path="/" element={<Layout />}>
+          <Route path="/auth" element={<AuthForm/>}/>
+            <Route path="/" element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="drafts" element={<DraftPage />} />
             <Route path="new-post" element={<NewPostPage />} />
             <Route path="new-post/:draftId" element={<NewPostPage />} />
             <Route path="blog/:blogId" element={<BlogPreview />} />
             <Route path="draft/:draftId" element={<DraftPreview />} />
+            <Route path="dashboard" element={<Dashboard/>}/>
           </Route>
         </Routes>
       </div>
