@@ -1,8 +1,29 @@
 import React from 'react'
+import { Routes, Route } from 'react-router-dom'
+import { BlogProvider } from './context/BlogContext'
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage'
+import DraftPage from './pages/DraftPage'
+import NewPostPage from './pages/NewPostPage'
+import BlogPreview from './pages/BlogPreview'
+import DraftPreview from './pages/DraftPreview'
 
-const App = () => {
+function App() {
   return (
-    <div className='text-8xl'>App</div>
+    <BlogProvider>
+      <div className="min-h-screen bg-gray-50">
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="drafts" element={<DraftPage />} />
+            <Route path="new-post" element={<NewPostPage />} />
+            <Route path="new-post/:draftId" element={<NewPostPage />} />
+            <Route path="blog/:blogId" element={<BlogPreview />} />
+            <Route path="draft/:draftId" element={<DraftPreview />} />
+          </Route>
+        </Routes>
+      </div>
+    </BlogProvider>
   )
 }
 
