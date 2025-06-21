@@ -8,20 +8,18 @@ function NewPostPage() {
   const navigate = useNavigate()
   const { draftId } = useParams()
   const { companies, drafts, dispatch } = useBlog()
-  
+
   const [formData, setFormData] = useState({
     title: '',
     content: '',
     company: '',
     author: 'Current User',
-    profileImage: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=150',
     blogImage: ''
   })
-  
+
   const [showPreview, setShowPreview] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
 
-  // Load draft data if editing
   useEffect(() => {
     if (draftId) {
       const draft = drafts.find(d => d.id === draftId)
@@ -33,11 +31,20 @@ function NewPostPage() {
   }, [draftId, drafts])
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }))
+    const { name, value, files } = e.target
+
+    if (files && files[0]) {
+      const imageUrl = URL.createObjectURL(files[0])
+      setFormData(prev => ({
+        ...prev,
+        [name]: imageUrl
+      }))
+    } else {
+      setFormData(prev => ({
+        ...prev,
+        [name]: value
+      }))
+    }
   }
 
   const handleSaveDraft = () => {
@@ -59,7 +66,7 @@ function NewPostPage() {
       dispatch({ type: 'ADD_DRAFT', payload: draftData })
     }
 
-    navigate('/drafts')
+    navigate('/app/drafts')
   }
 
   const handlePreview = () => {
@@ -82,9 +89,9 @@ function NewPostPage() {
       }
       dispatch({ type: 'ADD_BLOG', payload: blogData })
     }
-    
+
     setShowPreview(false)
-    navigate('/')
+    navigate('/app')
   }
 
   const previewData = {
@@ -113,7 +120,7 @@ function NewPostPage() {
               </p>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-3">
             <button
               onClick={handleSaveDraft}
@@ -176,42 +183,6 @@ function NewPostPage() {
             </div>
           </div>
 
-          {/* Images */}
-          <div className="card">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Image size={20} />
-              Images
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Profile Image URL
-                </label>
-                <input
-                  type="url"
-                  name="profileImage"
-                  value={formData.profileImage}
-                  onChange={handleInputChange}
-                  className="input-field"
-                  placeholder="https://example.com/profile.jpg"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Blog Image URL (Optional)
-                </label>
-                <input
-                  type="url"
-                  name="blogImage"
-                  value={formData.blogImage}
-                  onChange={handleInputChange}
-                  className="input-field"
-                  placeholder="https://example.com/blog-image.jpg"
-                />
-              </div>
-            </div>
-          </div>
-
           {/* Title */}
           <div className="card">
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -226,6 +197,28 @@ function NewPostPage() {
               placeholder="Enter an engaging title for your post"
               required
             />
+          </div>
+
+          {/* Blog Image Upload */}
+          <div className="card">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <Image size={20} />
+              Blog Image (Optional)
+            </h3>
+            <input
+              type="file"
+              accept="image/*"
+              name="blogImage"
+              onChange={handleInputChange}
+              className="input-field"
+            />
+            {formData.blogImage && (
+              <img
+                src={formData.blogImage}
+                alt="Blog Preview"
+                className="mt-2 w-48 h-32 object-cover rounded"
+              />
+            )}
           </div>
 
           {/* Content */}

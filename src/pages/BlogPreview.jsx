@@ -16,7 +16,7 @@ function BlogPreview() {
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Blog not found</h2>
           <p className="text-gray-600 mb-4">The blog post you're looking for doesn't exist.</p>
-          <button onClick={() => navigate('/')} className="btn-primary">
+          <button onClick={() => navigate('/app')} className="btn-primary">
             Back to Home
           </button>
         </div>
@@ -38,7 +38,7 @@ function BlogPreview() {
       <div className="border-b border-gray-200 p-6">
         <div className="flex items-center gap-4">
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/app')}
             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
             <ArrowLeft size={20} />
@@ -119,7 +119,7 @@ function BlogPreview() {
                 </div>
               </div>
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate('/app')}
                 className="btn-secondary"
               >
                 Back to Home

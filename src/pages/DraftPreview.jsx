@@ -16,7 +16,7 @@ function DraftPreview() {
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Draft not found</h2>
           <p className="text-gray-600 mb-4">The draft you're looking for doesn't exist.</p>
-          <button onClick={() => navigate('/drafts')} className="btn-primary">
+          <button onClick={() => navigate('/app/drafts')} className="btn-primary">
             Back to Drafts
           </button>
         </div>
@@ -33,13 +33,13 @@ function DraftPreview() {
   }
 
   const handleEdit = () => {
-    navigate(`/new-post/${draftId}`)
+    navigate(`/app/new-post/${draftId}`)
   }
 
   const handleDelete = () => {
     if (window.confirm('Are you sure you want to delete this draft? This action cannot be undone.')) {
       dispatch({ type: 'DELETE_DRAFT', payload: draftId })
-      navigate('/drafts')
+      navigate('/app/drafts')
     }
   }
 
@@ -50,7 +50,7 @@ function DraftPreview() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <button
-              onClick={() => navigate('/drafts')}
+              onClick={() => navigate('/app/drafts')}
               className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
             >
               <ArrowLeft size={20} />
@@ -150,7 +150,7 @@ function DraftPreview() {
               </div>
               <div className="flex items-center gap-3">
                 <button
-                  onClick={() => navigate('/drafts')}
+                  onClick={() => navigate('/app/drafts')}
                   className="btn-secondary"
                 >
                   Back to Drafts

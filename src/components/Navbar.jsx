@@ -29,7 +29,7 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
   }, [])
 
   const handleLogout = () => {
-    navigate('/')
+    navigate('app/')
   }
 
   return (
