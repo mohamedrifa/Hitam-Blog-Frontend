@@ -1,6 +1,6 @@
 import React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { PenTool, FileText, BarChart3, Building2 } from 'lucide-react'
+import { PenTool, FileText, BarChart3, Building2, Home } from 'lucide-react'
 import { useBlog } from '../context/BlogContext'
 import { clsx } from 'clsx'
 
@@ -10,9 +10,10 @@ function Sidebar() {
   const { companies, selectedCompany, dispatch } = useBlog()
 
   const menuItems = [
-    { id: 'new-post', label: 'New Post', icon: PenTool, path: '/new-post' },
-    { id: 'drafts', label: 'Drafts', icon: FileText, path: '/drafts' },
-    { id: 'dashboard', label: 'Dashboard', icon: BarChart3, path: '/dashboard' }
+    { id: 'home', label: 'Home', icon: Home, path: '/app' },
+    { id: 'new-post', label: 'New Post', icon: PenTool, path: '/app/new-post' },
+    { id: 'drafts', label: 'Drafts', icon: FileText, path: '/app/drafts' },
+    { id: 'dashboard', label: 'Dashboard', icon: BarChart3, path: '/app/dashboard' }
   ]
 
   const handleCompanyFilter = (company) => {
@@ -20,8 +21,8 @@ function Sidebar() {
       type: 'SET_SELECTED_COMPANY', 
       payload: selectedCompany === company ? null : company 
     })
-    if (location.pathname !== '/') {
-      navigate('/')
+    if (location.pathname !== '/app') {
+      navigate('/app')
     }
   }
 
@@ -31,7 +32,7 @@ function Sidebar() {
       <div className="p-6 border-b border-gray-200">
         <h1 
           className="text-2xl font-bold text-gray-900 cursor-pointer hover:text-primary-600 transition-colors"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/app')}
         >
           Blog Platform
         </h1>

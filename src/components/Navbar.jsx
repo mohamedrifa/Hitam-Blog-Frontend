@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Search, Filter, User, Settings, LogOut, ChevronDown } from 'lucide-react'
 
 const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
@@ -8,6 +8,7 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
   const profileRef = useRef(null)
   const filterRef = useRef(null)
   const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -23,9 +24,10 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
 
-  const navItems = [
-
-  ]
+  const handleLogout = () => {
+    // Add logout logic here
+    navigate('/')
+  }
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white shadow-sm border-b border-gray-200 z-50">
@@ -35,23 +37,6 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
           <div className="flex items-center space-x-8">
             <div className="flex-shrink-0">
               <h1 className="text-xl font-bold text-gray-900">BlogDash</h1>
-            </div>
-            <div className="hidden md:block">
-              <div className="flex items-baseline space-x-4">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                      location.pathname === item.path
-                        ? 'bg-primary-100 text-primary-700'
-                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -139,13 +124,13 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
                       <Settings className="h-4 w-4 mr-3" />
                       Change Password
                     </a>
-                    <a
-                      href="/"
-                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                     >
                       <LogOut className="h-4 w-4 mr-3" />
                       Logout
-                    </a>
+                    </button>
                   </div>
                 </div>
               )}
