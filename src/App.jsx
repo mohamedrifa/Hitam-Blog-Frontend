@@ -9,6 +9,7 @@ import BlogPreview from './pages/BlogPreview'
 import DraftPreview from './pages/DraftPreview'
 import Dashboard from './pages/Dashboard'
 import AuthForm from './components/Auth-card/Auth-form'
+import Profile from './components/profile' // ✅ Added import
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Route path="blog/:blogId" element={<BlogPreview />} />
             <Route path="draft/:draftId" element={<DraftPreview />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="profile" element={<Profile />} /> {/* ✅ Added profile route */}
           </Route>
         </Routes>
       </div>

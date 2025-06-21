@@ -29,7 +29,7 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
   }, [])
 
   const handleLogout = () => {
-    navigate('app/')
+    navigate('/')
   }
 
   return (
@@ -45,7 +45,7 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
 
           {/* Right side controls */}
           <div className="flex items-center space-x-4">
-            {/* Search & Filter - Hidden on small screens */}
+            {/* Search & Filter */}
             <div className="hidden sm:flex items-center space-x-4">
               {/* Search */}
               <div className="relative">
@@ -105,18 +105,17 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
                 onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
                 className="inline-flex items-center px-2 py-2 border border-gray-300 rounded-md text-sm"
               >
-                <Menu className="h-4 w-4 mr-2" />
-               
+                <Menu className="h-4 w-4" />
               </button>
 
               {isMobileNavOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
                   <div className="py-1">
-                    {[
+                    {[ 
                       { label: 'Home', path: '/app', icon: Home },
                       { label: 'New Post', path: '/app/new-post', icon: PenTool },
                       { label: 'Drafts', path: '/app/drafts', icon: FileText },
-                      { label: 'Dashboard', path: '/app/dashboard', icon: BarChart3 },
+                      { label: 'Dashboard', path: '/app/dashboard', icon: BarChart3 }
                     ].map(({ label, path, icon: Icon }) => (
                       <button
                         key={label}
@@ -150,14 +149,17 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
               {isProfileOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
                   <div className="py-1">
-                    <a href="#" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    <button
+                      onClick={() => {
+                        navigate('/app/profile')
+                        setIsProfileOpen(false)
+                      }}
+                      className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >
                       <User className="h-4 w-4 mr-3" />
                       My Profile
-                    </a>
-                    <a href="#" className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                      <Settings className="h-4 w-4 mr-3" />
-                      Change Password
-                    </a>
+                    </button>
+                    
                     <button
                       onClick={handleLogout}
                       className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
