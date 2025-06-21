@@ -1,14 +1,24 @@
 import React from 'react'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts'
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  PieChart, Pie, Cell, Legend
+} from 'recharts'
 import { FileText, Calendar, Edit, Clock } from 'lucide-react'
 import StatsCard from '../components/StatsCard'
+import { useBlog } from '../context/BlogContext'
 
 const Dashboard = () => {
-  // Sample data for stats cards
+  const { blogs, drafts, companies } = useBlog()
+
+  const totalBlogs = blogs.length
+  const totalDrafts = drafts.length
+  const today = new Date().toDateString()
+  const thisMonth = new Date().getMonth()
+
   const stats = [
     {
       title: 'Total Blogs',
-      value: '1,234',
+      value: totalBlogs.toString(),
       icon: FileText,
       trend: 'up',
       trendValue: '+12%',
@@ -16,7 +26,9 @@ const Dashboard = () => {
     },
     {
       title: 'This Month Created',
-      value: '89',
+      value: blogs.filter(blog =>
+        new Date(blog.createdAt).getMonth() === thisMonth
+      ).length.toString(),
       icon: Calendar,
       trend: 'up',
       trendValue: '+8%',
@@ -24,7 +36,7 @@ const Dashboard = () => {
     },
     {
       title: 'Total Draft Blogs',
-      value: '156',
+      value: totalDrafts.toString(),
       icon: Edit,
       trend: 'down',
       trendValue: '-3%',
@@ -32,7 +44,9 @@ const Dashboard = () => {
     },
     {
       title: 'Today Created',
-      value: '12',
+      value: blogs.filter(blog =>
+        new Date(blog.createdAt).toDateString() === today
+      ).length.toString(),
       icon: Clock,
       trend: 'up',
       trendValue: '+25%',
@@ -40,24 +54,30 @@ const Dashboard = () => {
     }
   ]
 
-  // Sample data for company blogs chart
-  const companyData = [
-    { company: 'TechCorp', blogs: 245, published: 200, drafts: 45 },
-    { company: 'InnovateLab', blogs: 189, published: 150, drafts: 39 },
-    { company: 'StartupHub', blogs: 167, published: 140, drafts: 27 },
-    { company: 'DevStudio', blogs: 134, published: 110, drafts: 24 },
-    { company: 'CodeCraft', blogs: 98, published: 85, drafts: 13 },
-    { company: 'WebWorks', blogs: 76, published: 65, drafts: 11 }
-  ]
+  const companyData = companies.map(company => {
+    const published = blogs.filter(blog => blog.company === company).length
+    const draftCount = drafts.filter(draft => draft.company === company).length
 
-  // Sample data for blog categories pie chart
-  const categoryData = [
-    { name: 'Technology', value: 35, color: '#3b82f6' },
-    { name: 'Business', value: 25, color: '#10b981' },
-    { name: 'Design', value: 20, color: '#f59e0b' },
-    { name: 'Marketing', value: 12, color: '#8b5cf6' },
-    { name: 'Others', value: 8, color: '#ef4444' }
-  ]
+    return {
+      company,
+      blogs: published + draftCount,
+      published,
+      drafts: draftCount
+    }
+  })
+
+  const categoryCounts = blogs.reduce((acc, blog) => {
+    const category = blog.category || 'Others'
+    acc[category] = (acc[category] || 0) + 1
+    return acc
+  }, {})
+
+  const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444']
+  const categoryData = Object.entries(categoryCounts).map(([name, value], index) => ({
+    name,
+    value,
+    color: colors[index % colors.length]
+  }))
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-white border-b border-gray-200 p-6">
@@ -85,17 +105,17 @@ const Dashboard = () => {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={companyData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                <XAxis 
-                  dataKey="company" 
+                <XAxis
+                  dataKey="company"
                   tick={{ fontSize: 12 }}
                   angle={-45}
                   textAnchor="end"
                   height={80}
                 />
                 <YAxis tick={{ fontSize: 12 }} />
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: '#fff', 
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#fff',
                     border: '1px solid #e5e7eb',
                     borderRadius: '8px',
                     boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
@@ -131,17 +151,17 @@ const Dashboard = () => {
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}
                 </Pie>
-                <Tooltip 
-                  contentStyle={{ 
-                    backgroundColor: '#fff', 
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#fff',
                     border: '1px solid #e5e7eb',
                     borderRadius: '8px',
                     boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                   }}
                   formatter={(value) => [`${value}%`, 'Percentage']}
                 />
-                <Legend 
-                  verticalAlign="bottom" 
+                <Legend
+                  verticalAlign="bottom"
                   height={36}
                   formatter={(value, entry) => (
                     <span style={{ color: entry.color, fontWeight: 500 }}>
