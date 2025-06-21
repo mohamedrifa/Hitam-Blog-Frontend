@@ -13,15 +13,12 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Add your real login logic here
-    
-    // Simulate login success
     alert(`Logging in with Email: ${form.email}`);
-    navigate('/app'); // Navigate to Layout after login
+    navigate('/app');
   };
 
   return (
-    <div className="w-full max-w-sm mx-auto">
+    <>
       <h2 className="text-2xl font-semibold text-center mb-6 text-gray-800">Login</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
@@ -31,7 +28,7 @@ const Login = () => {
           value={form.email}
           onChange={handleChange}
           required
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
         />
         <div className="relative">
           <input
@@ -41,7 +38,7 @@ const Login = () => {
             value={form.password}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition pr-12"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition"
           />
           <button
             type="button"
@@ -63,7 +60,7 @@ const Login = () => {
           Login
         </button>
       </form>
-    </div>
+    </>
   );
 };
 
