@@ -7,7 +7,8 @@ const StatsCard = ({ title, value, icon: Icon, trend, trendValue, color = 'blue'
     green: 'bg-green-500',
     yellow: 'bg-yellow-500',
     purple: 'bg-purple-500',
-    red: 'bg-red-500'
+    red: 'bg-red-500',
+    gray: 'bg-gray-400'
   }
 
   return (
@@ -17,7 +18,7 @@ const StatsCard = ({ title, value, icon: Icon, trend, trendValue, color = 'blue'
           <p className="text-sm font-medium text-gray-600">{title}</p>
           <p className="text-3xl font-bold text-gray-900 mt-2">{value}</p>
 
-          {trend && (
+          {trend && trendValue && (
             <div className="flex items-center mt-2">
               {trend === 'up' ? (
                 <TrendingUp className="h-4 w-4 text-green-500 mr-1" />
@@ -32,7 +33,7 @@ const StatsCard = ({ title, value, icon: Icon, trend, trendValue, color = 'blue'
           )}
         </div>
 
-        <div className={`p-3 rounded-full ${colorClasses[color] || 'bg-gray-300'}`}>
+        <div className={`p-3 rounded-full ${colorClasses[color] || colorClasses.gray}`}>
           <Icon className="h-6 w-6 text-white" />
         </div>
       </div>

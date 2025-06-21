@@ -203,12 +203,13 @@ function NewPostPage() {
           <div className="card">
             <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <Image size={20} />
-              Blog Image (Optional)
+              Blog Image <span className="text-red-500">*</span>
             </h3>
             <input
               type="file"
               accept="image/*"
               name="blogImage"
+              required
               onChange={handleInputChange}
               className="input-field"
             />
@@ -220,6 +221,7 @@ function NewPostPage() {
               />
             )}
           </div>
+
 
           {/* Content */}
           <div className="card">

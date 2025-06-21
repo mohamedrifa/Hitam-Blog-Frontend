@@ -7,53 +7,97 @@ import { FileText, Calendar, Edit, Clock } from 'lucide-react'
 import StatsCard from '../components/StatsCard'
 import { useBlog } from '../context/BlogContext'
 
+// Utility to calculate % trend
+const getTrend = (current, previous) => {
+  if (previous === 0) {
+    return { value: current > 0 ? 100 : 0, trend: current > 0 ? 'up' : 'down' }
+  }
+  const change = ((current - previous) / previous) * 100
+  return {
+    value: Math.abs(change.toFixed(0)),
+    trend: change >= 0 ? 'up' : 'down'
+  }
+}
+
 const Dashboard = () => {
   const { blogs, drafts, companies } = useBlog()
 
+  const now = new Date()
+  const currentMonth = now.getMonth()
+  const previousMonth = currentMonth === 0 ? 11 : currentMonth - 1
+
+  // Time periods
+  const today = new Date().toDateString()
+  const yesterday = new Date(new Date().setDate(new Date().getDate() - 1)).toDateString()
+
+  // Blog counts
   const totalBlogs = blogs.length
   const totalDrafts = drafts.length
-  const today = new Date().toDateString()
-  const thisMonth = new Date().getMonth()
 
+  const blogsThisMonth = blogs.filter(blog =>
+    new Date(blog.createdAt).getMonth() === currentMonth
+  )
+  const blogsLastMonth = blogs.filter(blog =>
+    new Date(blog.createdAt).getMonth() === previousMonth
+  )
+
+  const draftsThisMonth = drafts.filter(draft =>
+    new Date(draft.createdAt).getMonth() === currentMonth
+  )
+  const draftsLastMonth = drafts.filter(draft =>
+    new Date(draft.createdAt).getMonth() === previousMonth
+  )
+
+  const blogsToday = blogs.filter(blog =>
+    new Date(blog.createdAt).toDateString() === today
+  )
+  const blogsYesterday = blogs.filter(blog =>
+    new Date(blog.createdAt).toDateString() === yesterday
+  )
+
+  // Trends
+  const totalBlogsTrend = getTrend(totalBlogs, totalBlogs - 5) // Dummy fallback
+  const thisMonthTrend = getTrend(blogsThisMonth.length, blogsLastMonth.length)
+  const draftTrend = getTrend(draftsThisMonth.length, draftsLastMonth.length)
+  const todayTrend = getTrend(blogsToday.length, blogsYesterday.length)
+
+  // Stats Cards
   const stats = [
     {
       title: 'Total Blogs',
       value: totalBlogs.toString(),
       icon: FileText,
-      trend: 'up',
-      trendValue: '+12%',
+      trend: totalBlogsTrend.trend,
+      trendValue: `${totalBlogsTrend.trend === 'down' ? '-' : '+'}${totalBlogsTrend.value}%`,
       color: 'blue'
     },
     {
       title: 'This Month Created',
-      value: blogs.filter(blog =>
-        new Date(blog.createdAt).getMonth() === thisMonth
-      ).length.toString(),
+      value: blogsThisMonth.length.toString(),
       icon: Calendar,
-      trend: 'up',
-      trendValue: '+8%',
+      trend: thisMonthTrend.trend,
+      trendValue: `${thisMonthTrend.trend === 'down' ? '-' : '+'}${thisMonthTrend.value}%`,
       color: 'green'
     },
     {
       title: 'Total Draft Blogs',
       value: totalDrafts.toString(),
       icon: Edit,
-      trend: 'down',
-      trendValue: '-3%',
+      trend: draftTrend.trend,
+      trendValue: `${draftTrend.trend === 'down' ? '-' : '+'}${draftTrend.value}%`,
       color: 'yellow'
     },
     {
       title: 'Today Created',
-      value: blogs.filter(blog =>
-        new Date(blog.createdAt).toDateString() === today
-      ).length.toString(),
+      value: blogsToday.length.toString(),
       icon: Clock,
-      trend: 'up',
-      trendValue: '+25%',
+      trend: todayTrend.trend,
+      trendValue: `${todayTrend.trend === 'down' ? '-' : '+'}${todayTrend.value}%`,
       color: 'purple'
     }
   ]
 
+  // Company Chart Data
   const companyData = companies.map(company => {
     const published = blogs.filter(blog => blog.company === company).length
     const draftCount = drafts.filter(draft => draft.company === company).length
@@ -66,18 +110,16 @@ const Dashboard = () => {
     }
   })
 
-  const categoryCounts = blogs.reduce((acc, blog) => {
-    const category = blog.category || 'Others'
-    acc[category] = (acc[category] || 0) + 1
-    return acc
-  }, {})
-
+  // Pie Chart Data
   const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444']
-  const categoryData = Object.entries(categoryCounts).map(([name, value], index) => ({
-    name,
-    value,
-    color: colors[index % colors.length]
-  }))
+  const companyPieData = companies.map((company, index) => {
+    const value = blogs.filter(blog => blog.company === company).length
+    return {
+      name: company,
+      value,
+      color: colors[index % colors.length]
+    }
+  })
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-white border-b border-gray-200 p-6">
@@ -129,17 +171,17 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Blog Categories Pie Chart */}
+        {/* Blogs per Company Pie Chart */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
           <div className="mb-6">
-            <h2 className="text-xl font-semibold text-gray-900">Blog Categories Distribution</h2>
-            <p className="text-gray-600 text-sm mt-1">Breakdown of blog posts by category</p>
+            <h2 className="text-xl font-semibold text-gray-900">Blog Distribution by Company</h2>
+            <p className="text-gray-600 text-sm mt-1">Breakdown of blog posts per company</p>
           </div>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
-                  data={categoryData}
+                  data={companyPieData}
                   cx="50%"
                   cy="50%"
                   innerRadius={60}
@@ -147,7 +189,7 @@ const Dashboard = () => {
                   paddingAngle={2}
                   dataKey="value"
                 >
-                  {categoryData.map((entry, index) => (
+                  {companyPieData.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}
                 </Pie>
@@ -158,7 +200,6 @@ const Dashboard = () => {
                     borderRadius: '8px',
                     boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                   }}
-                  formatter={(value) => [`${value}%`, 'Percentage']}
                 />
                 <Legend
                   verticalAlign="bottom"

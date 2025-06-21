@@ -24,7 +24,7 @@ function DraftPage() {
           </div>
           
           <button 
-            onClick={() => navigate('/new-post')}
+            onClick={() => navigate('/app/new-post')}
             className="btn-primary flex items-center gap-2"
           >
             <Plus size={16} />
@@ -45,7 +45,7 @@ function DraftPage() {
               Start writing a new post and save it as a draft to see it here.
             </p>
             <button 
-              onClick={() => navigate('/new-post')}
+              onClick={() => navigate('/app/new-post')}
               className="btn-primary flex items-center gap-2 mx-auto"
             >
               <Plus size={16} />
