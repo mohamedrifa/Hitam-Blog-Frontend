@@ -54,7 +54,7 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
                 </div>
                 <input
                   type="text"
-                  placeholder="Search by username..."
+                  placeholder="Search by Author..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="block w-64 pl-10 pr-3 py-2 border border-gray-300 rounded-md text-sm"

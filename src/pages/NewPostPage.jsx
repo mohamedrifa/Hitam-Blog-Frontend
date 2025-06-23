@@ -205,14 +205,23 @@ function NewPostPage() {
               <Image size={20} />
               Blog Image <span className="text-red-500">*</span>
             </h3>
+
+            <label
+              htmlFor="blogImage"
+              className="inline-block px-4 py-2 bg-blue-600 text-white rounded-md cursor-pointer hover:bg-blue-700 transition"
+            >
+              Upload Image
+            </label>
             <input
+              id="blogImage"
               type="file"
               accept="image/*"
               name="blogImage"
               required
               onChange={handleInputChange}
-              className="input-field"
+              className="hidden"
             />
+
             {formData.blogImage && (
               <img
                 src={formData.blogImage}
@@ -221,6 +230,7 @@ function NewPostPage() {
               />
             )}
           </div>
+
 
 
           {/* Content */}
