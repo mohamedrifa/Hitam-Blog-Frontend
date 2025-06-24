@@ -1,47 +1,57 @@
-import React, { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import React, { useEffect, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Building2, User } from 'lucide-react';
+import axios from 'axios';
+import { useBlog } from '../context/BlogContext';
 
-import { ArrowLeft,  Building2, User } from 'lucide-react'
-import axios from 'axios'
+const companyMap = {
+  'hitam-vidhya': 'Hitam Vidhya',
+  'hitam-edge-labs': 'Hitam Edge Labs',
+  'hitam-newgen': 'Hitam Newgen',
+  'hitam-digital': 'Hitam Digital',
+};
 
 function BlogPreview() {
-  const { blogId } = useParams()
-  const navigate = useNavigate()
-  
+  const { blogId } = useParams();
+  const navigate = useNavigate();
 
-  const [blog,setBlog]=useState(null)
-   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [blog, setBlog] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const {user}=useBlog();
 
   useEffect(() => {
-    fetchBlogs()
-   
-  }, [])
+    fetchBlog();
+  }, []);
 
-  async function fetchBlogs() {
+  async function fetchBlog() {
     try {
+      const response = await axios.get(`http://localhost:5000/api/blogs/${blogId}`);
+      const blog = await response.data;
       
-      const api_url = "http://localhost:5000/api"
-      const response = await axios.get(`${api_url}/blogs/${blogId}`)
-      
-      const blogdata=await response.data
+      setBlog(blog.blog)
 
-      console.log(blogdata);
-      
-      
-      setBlog(blogdata)
-    } catch (e) {
-      console.error(e)
+
+    } catch (err) {
+      console.error('Error fetching blog:', err);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
+
+  if (loading) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <p className="text-gray-600 text-lg">Loading...</p>
+      </div>
+    );
+  }
+
+
+  
   
 
-
-
-
-  if (blog===null) {
+  if (!blog) {
     return (
       <div className="h-full flex items-center justify-center">
         <div className="text-center">
@@ -52,10 +62,8 @@ function BlogPreview() {
           </button>
         </div>
       </div>
-    )
+    );
   }
-
-
 
   return (
     <div className="h-full flex flex-col bg-white">
@@ -63,7 +71,7 @@ function BlogPreview() {
       <div className="border-b border-gray-200 p-6">
         <div className="flex items-center gap-4">
           <button
-            onClick={() => navigate('/app')}
+            onClick={() => navigate(-1)}
             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
             <ArrowLeft size={20} />
@@ -79,10 +87,10 @@ function BlogPreview() {
       <div className="flex-1 overflow-y-auto p-6">
         <article className="max-w-4xl mx-auto">
           {/* Blog Image */}
-          {blog.coverImageUrl && (
+          {blog.cover_image_url && (
             <div className="mb-8 overflow-hidden rounded-xl">
               <img
-                src={blog.coverImageUrl}
+                src={blog.cover_image_url}
                 alt={blog.title}
                 className="w-full h-80 object-cover"
               />
@@ -91,26 +99,25 @@ function BlogPreview() {
 
           {/* Author Info */}
           <div className="flex items-center gap-4 mb-8">
-            <img
-              src={blog.profileImage}
-              alt={blog.author}
-              className="w-16 h-16 rounded-full object-cover"
-            />
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center text-gray-400 text-xl">
+              <User size={28} />
+            </div>
             <div className="flex-1">
               <h4 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
                 <User size={18} />
-                {blog.author}
+                {user.name || 'Anonymous'}
               </h4>
               <div className="flex items-center gap-6 text-gray-600 mt-1">
-                
-                <span className="flex items-center gap-2">
-                  <Building2 size={16} />
-                  {blog.company}
-                </span>
+                {blog.website_code && (
+                  <span className="flex items-center gap-2">
+                    <Building2 size={16} />
+                    {companyMap[blog.website_code] || blog.website_code}
+                  </span>
+                )}
               </div>
             </div>
             <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-              Published
+              {blog.status}
             </span>
           </div>
 
@@ -120,38 +127,29 @@ function BlogPreview() {
           </h1>
 
           {/* Content */}
-          <div className="prose prose-xl max-w-none">
-            <div className="text-gray-700 leading-relaxed whitespace-pre-wrap text-lg">
-              {blog.content}
-            </div>
+          <div className="prose prose-lg max-w-none text-gray-800">
+            <p className="whitespace-pre-line">{blog.content}</p>
           </div>
 
           {/* Footer */}
-          <div className="mt-12 pt-8 border-t border-gray-200">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <img
-                  src={blog.profileImage}
-                  alt={blog.author}
-                  className="w-12 h-12 rounded-full object-cover"
-                />
-                <div>
-                  <p className="font-medium text-gray-900">{blog.author}</p>
-                  <p className="text-sm text-gray-600">{blog.company}</p>
-                </div>
+          <div className="mt-12 pt-8 border-t border-gray-200 flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center text-gray-400">
+                <User size={20} />
               </div>
-              <button
-                onClick={() => navigate('/app')}
-                className="btn-secondary"
-              >
-                Back to Home
-              </button>
+              <div>
+                <p className="font-medium text-gray-900">{user.name || 'Unknown Author'}</p>
+                <p className="text-sm text-gray-600">{companyMap[blog.website_code]}</p>
+              </div>
             </div>
+            <button onClick={() => navigate('/app')} className="btn-secondary">
+              Back to Home
+            </button>
           </div>
         </article>
       </div>
     </div>
-  )
+  );
 }
 
-export default BlogPreview
+export default BlogPreview;

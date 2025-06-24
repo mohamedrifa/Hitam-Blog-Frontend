@@ -2,30 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { UserCircle } from 'lucide-react';
 import axios from 'axios';
 import { ActionButton, LabeledInput } from './Button';
+import { useBlog } from '../context/BlogContext';
 
 const ProfilePage = () => {
-  const [user, setUser] = useState(null);
+  
   const [loading, setLoading] = useState(true);
   const [password, setPassword] = useState({ currentPassword: "", newPassword: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState('');
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  async function fetchData() {
-    try {
-      const api_url = "http://localhost:5000/api";
-      const id = localStorage.getItem("userId");
-      const response = await axios.get(`${api_url}/auth/user/${id}`);
-      setUser(response.data);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  }
+  
+  const {user}=useBlog()
 
   const handleChange = (e) => {
     setPassword({ ...password, [e.target.name]: e.target.value });

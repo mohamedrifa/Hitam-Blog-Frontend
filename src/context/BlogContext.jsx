@@ -7,6 +7,7 @@ export function BlogProvider({ children }) {
   const [publish,setPublish] = useState([])
   const [drafts, setDrafts] = useState([])
   const [selectedCompany, setSelectedCompany] = useState(null)
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true)
 
   // 🔥 Full company details (static or from API if needed)
@@ -16,6 +17,27 @@ export function BlogProvider({ children }) {
     { name: "Hitam Newgen", code: "hitam-newgen" },
     { name: "Hitam Digital", code: "hitam-digital" },
   ]
+
+
+
+ useEffect(() => {
+    fetchData();
+  }, []);
+
+  async function fetchData() {
+    try {
+      const api_url = "http://localhost:5000/api";
+      const id = localStorage.getItem("userId");
+      const response = await axios.get(`${api_url}/auth/user/${id}`);
+      setUser(response.data);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+
 
   useEffect(() => {
     fetchPublishedBlogs()
@@ -59,6 +81,7 @@ export function BlogProvider({ children }) {
     drafts,
     companies,
     selectedCompany,
+    user,
     setSelectedCompany,
     loading,
     fetchPublishedBlogs,

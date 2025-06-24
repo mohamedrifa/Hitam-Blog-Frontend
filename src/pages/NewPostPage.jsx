@@ -44,7 +44,7 @@ function NewPostPage() {
     userId: "",
     company: "",
     author: "",
-  
+    company:"",
     galleryImages: []
   });
 
@@ -135,6 +135,7 @@ function NewPostPage() {
 
 
 
+
   const handlePublish = async (e) => {
     e.preventDefault()
 
@@ -170,7 +171,18 @@ function NewPostPage() {
       setLoading(false);
 
       setPreviewData(false)
-      setFormData(null)
+      setFormData({
+    title: "",
+    content: "",
+    coverImageUrl: "",
+    status: "",
+    websiteCode: "",
+    userId: "",
+    company: "",
+    author: "",
+    company:"",
+    galleryImages: []
+  })
     }
 
     
@@ -199,14 +211,25 @@ function NewPostPage() {
       const response = await axios.post(`${api_url}/blogs`, blogData);
       const data = response.data;
 
-      console.log(data);
+       setFormData({
+    title: "",
+    content: "",
+    coverImageUrl: "",
+    status: "",
+    websiteCode: "",
+    userId: "",
+    company: "",
+    author: "",
+    company:"",
+    galleryImages: []
+  })
       
-    
     } catch (err) {
       console.error(err);
       setError(err);
     } finally {
       setLoading(false);
+      
     }
 
     
