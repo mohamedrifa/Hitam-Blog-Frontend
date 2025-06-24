@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
+import axios from 'axios';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -11,9 +12,18 @@ const Login = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit =  async(e) => {
     e.preventDefault();
-    alert(`Logging in with Email: ${form.email}`);
+    const api_url="http://localhost:5000/api"
+   
+   const response = await axios.post(`${api_url}/auth/login`, form)
+
+   const data=await response.data
+
+
+   
+    localStorage.setItem("userId",data.user_id);
+
     navigate('/app');
   };
 

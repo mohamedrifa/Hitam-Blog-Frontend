@@ -1,36 +1,70 @@
+import axios from 'axios';
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Signup = () => {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     fullName: '',
     email: '',
     password: '',
     confirmPassword: ''
   });
+
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (form.password !== form.confirmPassword) {
-      alert("Passwords do not match!");
+      setError("Passwords do not match");
       return;
     }
-    alert(`Signup Successful!\nName: ${form.fullName}\nEmail: ${form.email}`);
+
+    const userData = {
+      name: form.fullName,
+      email: form.email,
+      password: form.password
+    };
+
+    const api_url = "http://localhost:5000/api";
+
+    try {
+      setLoading(true);
+      setError('');
+      const response = await axios.post(`${api_url}/auth/register`, userData);
+      const data = response.data;
+      localStorage.setItem("userId", data.user_id);
+      navigate('/app');
+    } catch (err) {
+      console.error(err);
+      setError("Signup failed. Please check your information and try again.");
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const { fullName, email, password, confirmPassword } = form;
 
   return (
     <>
       <h2 className="text-2xl font-semibold text-center mb-6">Signup</h2>
+
+      {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
           name="fullName"
           placeholder="Full Name"
-          value={form.fullName}
+          value={fullName}
           onChange={handleChange}
           required
           className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
@@ -39,7 +73,7 @@ const Signup = () => {
           type="email"
           name="email"
           placeholder="Email"
-          value={form.email}
+          value={email}
           onChange={handleChange}
           required
           className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
@@ -48,9 +82,10 @@ const Signup = () => {
           type={showPassword ? 'text' : 'password'}
           name="password"
           placeholder="Create password"
-          value={form.password}
+          value={password}
           onChange={handleChange}
           required
+          minLength={6}
           className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
         />
         <div className="relative">
@@ -58,9 +93,10 @@ const Signup = () => {
             type={showPassword ? 'text' : 'password'}
             name="confirmPassword"
             placeholder="Confirm password"
-            value={form.confirmPassword}
+            value={confirmPassword}
             onChange={handleChange}
             required
+            minLength={6}
             className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
           />
           <span
@@ -72,9 +108,10 @@ const Signup = () => {
         </div>
         <button
           type="submit"
-          className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white py-2 rounded-md hover:from-cyan-600 hover:to-teal-600 transition"
+          disabled={loading}
+          className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white py-2 rounded-md hover:from-cyan-600 hover:to-teal-600 transition disabled:opacity-50"
         >
-          Sign Up
+          {loading ? 'Signing up...' : 'Sign Up'}
         </button>
       </form>
     </>

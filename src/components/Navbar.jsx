@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import {
-  Search, Filter, User, Settings, LogOut, ChevronDown,
+  Search, Filter, User, LogOut, ChevronDown,
   Home, PenTool, FileText, BarChart3, Menu
 } from 'lucide-react'
 
@@ -11,7 +11,6 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
   const profileRef = useRef(null)
   const filterRef = useRef(null)
-  const location = useLocation()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -29,6 +28,7 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
   }, [])
 
   const handleLogout = () => {
+    localStorage.removeItem("userId");
     navigate('/')
   }
 
