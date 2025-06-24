@@ -11,6 +11,7 @@ import Dashboard from './pages/dashboard'
 import AuthForm from './components/Auth-card/Auth-form'
 import Profile from './components/profile' // ✅ Added import
 import ProtectorRoute from './components/ProtectorRoute'
+import EditDraft from './pages/EditDraft'
 
 
 
@@ -25,7 +26,7 @@ function App() {
             <Route index element={<ProtectorRoute element={<HomePage />} />} />
             <Route path="drafts" element={<ProtectorRoute element={<DraftPage />} />} />
             <Route path="new-post" element={<ProtectorRoute element={<NewPostPage />} />} />
-            <Route path="new-post/:draftId" element={<ProtectorRoute element={<NewPostPage />} />} />
+            <Route path="new-post/:draftId" element={<ProtectorRoute element={<EditDraft />} />} />
             <Route path="blog/:blogId" element={<ProtectorRoute element={<BlogPreview />} />} />
             <Route path="draft/:draftId" element={<ProtectorRoute element={<DraftPreview />} />} />
             <Route path="dashboard" element={<ProtectorRoute element={<Dashboard />} />} />

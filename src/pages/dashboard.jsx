@@ -20,7 +20,13 @@ const getTrend = (current, previous) => {
 }
 
 const Dashboard = () => {
-  const { blogs, drafts, companies } = useBlog()
+  const { blogs, drafts, companies,selectedCompany } = useBlog()
+
+
+
+
+
+  
 
   const now = new Date()
   const currentMonth = now.getMonth()

@@ -7,6 +7,7 @@ export function BlogProvider({ children }) {
   const [publish,setPublish] = useState([])
   const [drafts, setDrafts] = useState([])
   const [selectedCompany, setSelectedCompany] = useState(null)
+  const [blogs,setBlogs]=useState(null)
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true)
 
@@ -76,7 +77,26 @@ export function BlogProvider({ children }) {
     }
   }
 
+
+  async function fetchBlogs() {
+    try {
+      const api_url = "http://localhost:5000/api"
+      const id = localStorage.getItem("userId")
+      const response = await axios.get(`${api_url}/blogs/`)
+      const blogdata=await response.data
+      
+      setBlogs(blogdata)
+    } catch (e) {
+      console.error(e)
+    }
+  }
+
+
+
+
   const value = {
+    setBlogs,
+    blogs,
     publish,
     drafts,
     companies,
