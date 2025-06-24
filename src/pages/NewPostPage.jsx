@@ -11,29 +11,14 @@ function NewPostPage() {
   const [loading, setLoading] = useState(true);
   const [showPreview, setShowPreview] = useState(false);
   const [previewData, setPreviewData] = useState(null);
-  const [error,setError]=useState("")
+  const [error, setError] = useState("");
 
-  const companies = [{
-    name:"Hitam Vidhya",
-    code:"hitam-vidhya"
-  },
-  {
-    name:"Hitam Edge Labs",
-    code:"hitam-edge-labs"
-  },
-  {
-    name:"Hitam Newgen",
-    code:"hitam-newgen"
-  },
-  {
-    name:"Hitam Digital",
-    code:"hitam-digital"
-  }
-
-
-
-];
-  const isEditing = false;
+  const companies = [
+    { name: "Hitam Vidhya", code: "hitam-vidhya" },
+    { name: "Hitam Edge Labs", code: "hitam-edge-labs" },
+    { name: "Hitam Newgen", code: "hitam-newgen" },
+    { name: "Hitam Digital", code: "hitam-digital" }
+  ];
 
   const [formData, setFormData] = useState({
     title: "",
@@ -44,7 +29,6 @@ function NewPostPage() {
     userId: "",
     company: "",
     author: "",
-    company:"",
     galleryImages: []
   });
 
@@ -59,7 +43,6 @@ function NewPostPage() {
       const response = await axios.get(`${api_url}/auth/user/${id}`);
       const userData = response.data;
       setUser(userData);
-
       setFormData(prev => ({
         ...prev,
         author: userData.name,
@@ -74,7 +57,6 @@ function NewPostPage() {
 
   const handleInputChange = (e) => {
     const { name, value, files } = e.target;
-
     if (files && files[0]) {
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -122,117 +104,89 @@ function NewPostPage() {
     setShowPreview(true);
   };
 
-
   const generateSlug = (text) => {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, '')     
-    .replace(/\s+/g, '-')         
-    .replace(/--+/g, '-');        
-};
-
-
-
-
-
-  const handlePublish = async (e) => {
-    e.preventDefault()
-
-
-    const blogData={
-
-        title:formData.title,
-        slug:generateSlug(formData.title),
-        content:formData.content,
-        cover_image_url:formData.coverImageUrl,
-        status:"published",
-        website_code:formData.company,
-        user_id:formData.userId,
-        galleryImages:formData.galleryImages
-    }
-
-
-    const api_url = "http://localhost:5000/api";
-
-    try {
-      setLoading(true);
-      setError('');
-      const response = await axios.post(`${api_url}/blogs`, blogData);
-      const data = response.data;
-
-      console.log(data);
-      
-    
-    } catch (err) {
-      console.error(err);
-      setError(err);
-    } finally {
-      setLoading(false);
-
-      setPreviewData(false)
-      setFormData({
-    title: "",
-    content: "",
-    coverImageUrl: "",
-    status: "",
-    websiteCode: "",
-    userId: "",
-    company: "",
-    author: "",
-    company:"",
-    galleryImages: []
-  })
-    }
-
-    
+    return text
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/--+/g, '-');
   };
 
-  const handleSaveDraft = async( e) => {
-    e.preventDefault()
-    const blogData={
-
-        title:formData.title,
-        slug:generateSlug(formData.title),
-        content:formData.content,
-        cover_image_url:formData.coverImageUrl,
-        status:"draft",
-        website_code:formData.company,
-        user_id:formData.userId,
-        galleryImages:formData.galleryImages
-    }
-
+  const handlePublish = async (e) => {
+    e.preventDefault();
+    const blogData = {
+      title: formData.title,
+      slug: generateSlug(formData.title),
+      content: formData.content,
+      cover_image_url: formData.coverImageUrl,
+      status: "published",
+      website_code: formData.company,
+      user_id: formData.userId,
+      galleryImages: formData.galleryImages
+    };
 
     const api_url = "http://localhost:5000/api";
-
     try {
       setLoading(true);
       setError('');
       const response = await axios.post(`${api_url}/blogs`, blogData);
-      const data = response.data;
-
-       setFormData({
-    title: "",
-    content: "",
-    coverImageUrl: "",
-    status: "",
-    websiteCode: "",
-    userId: "",
-    company: "",
-    author: "",
-    company:"",
-    galleryImages: []
-  })
-      
+      console.log(response.data);
     } catch (err) {
       console.error(err);
       setError(err);
     } finally {
       setLoading(false);
-      
+      setPreviewData(false);
+      setFormData({
+        title: "",
+        content: "",
+        coverImageUrl: "",
+        status: "",
+        websiteCode: "",
+        userId: "",
+        company: "",
+        author: "",
+        galleryImages: []
+      });
     }
+  };
 
-    
+  const handleSaveDraft = async (e) => {
+    e.preventDefault();
+    const blogData = {
+      title: formData.title,
+      slug: generateSlug(formData.title),
+      content: formData.content,
+      cover_image_url: formData.coverImageUrl,
+      status: "draft",
+      website_code: formData.company,
+      user_id: formData.userId,
+      galleryImages: formData.galleryImages
+    };
+
+    const api_url = "http://localhost:5000/api";
+    try {
+      setLoading(true);
+      setError('');
+      await axios.post(`${api_url}/blogs`, blogData);
+      setFormData({
+        title: "",
+        content: "",
+        coverImageUrl: "",
+        status: "",
+        websiteCode: "",
+        userId: "",
+        company: "",
+        author: "",
+        galleryImages: []
+      });
+    } catch (err) {
+      console.error(err);
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (loading) return <p>Loading ......</p>;
@@ -247,12 +201,8 @@ function NewPostPage() {
               <ArrowLeft size={20} />
             </button>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                {isEditing ? 'Edit Post' : 'Create New Post'}
-              </h1>
-              <p className="text-gray-600">
-                {isEditing ? 'Update your draft' : 'Write and publish your thoughts'}
-              </p>
+              <h1 className="text-2xl font-bold text-gray-900">Create New Post</h1>
+              <p className="text-gray-600">Write and publish your thoughts</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -288,7 +238,7 @@ function NewPostPage() {
                   className="input-field"
                   required
                 >
-                  <option value="">Select a Sites</option>
+                  <option value="">Select a Site</option>
                   {companies.map(company => (
                     <option key={company.code} value={company.code}>{company.name}</option>
                   ))}
@@ -348,7 +298,7 @@ function NewPostPage() {
             <p className="text-sm text-gray-500 mt-2">{formData.content.length} characters</p>
           </div>
 
-          {/* Gallery Images (Up to 3) */}
+          {/* Gallery Images */}
           <div className="card">
             <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <Image size={20} /> Gallery Images (max 3)

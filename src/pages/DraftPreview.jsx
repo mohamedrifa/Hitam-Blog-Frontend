@@ -1,14 +1,41 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useBlog } from '../context/BlogContext'
 import { ArrowLeft, Calendar, Building2, User, Edit, Trash2 } from 'lucide-react'
+import axios from 'axios'
 
 function DraftPreview() {
   const { draftId } = useParams()
   const navigate = useNavigate()
-  const { drafts, dispatch } = useBlog()
+  const{user}=useBlog()
 
-  const draft = drafts.find(d => d.id === draftId)
+  const [draft,setDraft]=useState(null)
+  const [loading, setLoading] = useState(true);
+ 
+  useEffect(() => {
+    fetchBlog();
+  }, []);
+
+  async function fetchBlog() {
+    try {
+      const response = await axios.get(`http://localhost:5000/api/blogs/${draftId}`);
+      const blog = await response.data;
+      
+      setDraft(blog.blog)
+
+      console.log(blog)
+
+
+    } catch (err) {
+      console.error('Error fetching blog:', err);
+    } finally {
+      setLoading(false);
+    }
+  }
+  
+
+
+
 
   if (!draft) {
     return (
@@ -36,9 +63,20 @@ function DraftPreview() {
     navigate(`/app/new-post/${draftId}`)
   }
 
-  const handleDelete = () => {
+  const handleDelete =async () => {
     if (window.confirm('Are you sure you want to delete this draft? This action cannot be undone.')) {
-      dispatch({ type: 'DELETE_DRAFT', payload: draftId })
+      
+      try {
+      const response = await axios.delete(`http://localhost:5000/api/blogs/${draftId}`);
+      const blog = await response.data;
+
+
+    } catch (err) {
+      console.error('Error fetching blog:', err);
+    } finally {
+      setLoading(false);
+    }
+
       navigate('/app/drafts')
     }
   }
@@ -87,7 +125,7 @@ function DraftPreview() {
           {draft.blogImage && (
             <div className="mb-8 overflow-hidden rounded-xl">
               <img
-                src={draft.blogImage}
+                src={draft.cover_image_url}
                 alt={draft.title}
                 className="w-full h-80 object-cover"
               />
@@ -96,20 +134,16 @@ function DraftPreview() {
 
           {/* Author Info */}
           <div className="flex items-center gap-4 mb-8">
-            <img
-              src={draft.profileImage}
-              alt={draft.author}
-              className="w-16 h-16 rounded-full object-cover"
-            />
+            
             <div className="flex-1">
               <h4 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
                 <User size={18} />
-                {draft.author}
+                {user.name}
               </h4>
               <div className="flex items-center gap-6 text-gray-600 mt-1">
                 <span className="flex items-center gap-2">
                   <Calendar size={16} />
-                  {formatDate(draft.createdAt)}
+                  {formatDate(draft.created_at)}
                 </span>
                 <span className="flex items-center gap-2">
                   <Building2 size={16} />

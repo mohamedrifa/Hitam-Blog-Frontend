@@ -1,12 +1,19 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useBlog } from '../context/BlogContext'
 import BlogCard from '../components/BlogCard'
 import { FileText, Plus } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 function DraftPage() {
-  const { drafts } = useBlog()
+  const { drafts,fetchDraftBlogs } = useBlog()
   const navigate = useNavigate()
+
+  useEffect(()=>{
+    fetchDraftBlogs()
+  },[])
+
+
+  
 
   return (
     <div className="h-full flex flex-col">
