@@ -11,7 +11,6 @@ const initialState = {
   selectedCompany: null
 }
 
-// Reducer function
 function blogReducer(state, action) {
   switch (action.type) {
     case 'SET_SELECTED_COMPANY':

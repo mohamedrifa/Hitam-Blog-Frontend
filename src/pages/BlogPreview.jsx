@@ -24,13 +24,7 @@ function BlogPreview() {
     )
   }
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    })
-  }
+
 
   return (
     <div className="h-full flex flex-col bg-white">
@@ -54,10 +48,10 @@ function BlogPreview() {
       <div className="flex-1 overflow-y-auto p-6">
         <article className="max-w-4xl mx-auto">
           {/* Blog Image */}
-          {blog.blogImage && (
+          {blog.coverImageUrl && (
             <div className="mb-8 overflow-hidden rounded-xl">
               <img
-                src={blog.blogImage}
+                src={blog.coverImageUrl}
                 alt={blog.title}
                 className="w-full h-80 object-cover"
               />
@@ -77,10 +71,7 @@ function BlogPreview() {
                 {blog.author}
               </h4>
               <div className="flex items-center gap-6 text-gray-600 mt-1">
-                <span className="flex items-center gap-2">
-                  <Calendar size={16} />
-                  {formatDate(blog.createdAt)}
-                </span>
+                
                 <span className="flex items-center gap-2">
                   <Building2 size={16} />
                   {blog.company}
