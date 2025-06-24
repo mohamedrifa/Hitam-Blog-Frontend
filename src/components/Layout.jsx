@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import Sidebar from './Sidebar'
-import Navbar from './NavBar'
+import Navbar from './Navbar'
 
 function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const navigate = useNavigate()
-
+ 
 
   return (
     <div className="min-h-screen">

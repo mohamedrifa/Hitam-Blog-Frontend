@@ -1,111 +1,73 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react'
+import React, { createContext, useContext, useState, useEffect } from 'react'
+import axios from 'axios'
 
-// Create context
 const BlogContext = createContext()
 
-// Initial state
-const initialState = {
-  blogs: [],
-  drafts: [],
-  companies: ['TechCorp', 'DevStudio', 'CloudTech', 'DataSys', 'WebFlow', 'CodeBase'],
-  selectedCompany: null
-}
-
-function blogReducer(state, action) {
-  switch (action.type) {
-    case 'SET_SELECTED_COMPANY':
-      return {
-        ...state,
-        selectedCompany: action.payload
-      }
-
-    case 'ADD_BLOG':
-      return {
-        ...state,
-        blogs: [action.payload, ...state.blogs]
-      }
-
-    case 'ADD_DRAFT':
-      return {
-        ...state,
-        drafts: [action.payload, ...state.drafts]
-      }
-
-    case 'UPDATE_DRAFT':
-      return {
-        ...state,
-        drafts: state.drafts.map(draft =>
-          draft.id === action.payload.id ? action.payload : draft
-        )
-      }
-
-    case 'DELETE_DRAFT':
-      return {
-        ...state,
-        drafts: state.drafts.filter(draft => draft.id !== action.payload)
-      }
-
-    case 'PUBLISH_DRAFT':
-      const draftToPublish = state.drafts.find(d => d.id === action.payload)
-      if (!draftToPublish) return state
-
-      const publishedBlog = {
-        ...draftToPublish,
-        id: `blog_${Date.now()}`,
-        status: 'published',
-        createdAt: new Date().toISOString()
-      }
-
-      return {
-        ...state,
-        blogs: [publishedBlog, ...state.blogs],
-        drafts: state.drafts.filter(d => d.id !== action.payload)
-      }
-
-    default:
-      return state
-  }
-}
-
-// Provider component
 export function BlogProvider({ children }) {
-  const [state, dispatch] = useReducer(blogReducer, initialState)
+  const [publish,setPublish] = useState([])
+  const [drafts, setDrafts] = useState([])
+  const [selectedCompany, setSelectedCompany] = useState(null)
+  const [loading, setLoading] = useState(true)
 
-  // Load from localStorage on mount
+  // 🔥 Full company details (static or from API if needed)
+  const companies = [
+    { name: "Hitam Vidhya", code: "hitam-vidhya" },
+    { name: "Hitam Edge Labs", code: "hitam-edge-labs" },
+    { name: "Hitam Newgen", code: "hitam-newgen" },
+    { name: "Hitam Digital", code: "hitam-digital" },
+  ]
+
   useEffect(() => {
-    const savedBlogs = localStorage.getItem('blogs')
-    const savedDrafts = localStorage.getItem('drafts')
-
-    if (savedBlogs) {
-      const blogs = JSON.parse(savedBlogs)
-      blogs.forEach(blog => dispatch({ type: 'ADD_BLOG', payload: blog }))
-    }
-
-    if (savedDrafts) {
-      const drafts = JSON.parse(savedDrafts)
-      drafts.forEach(draft => dispatch({ type: 'ADD_DRAFT', payload: draft }))
-    }
+    fetchPublishedBlogs()
+    fetchDraftBlogs()
   }, [])
 
-  // Save to localStorage on changes
-  useEffect(() => {
-    localStorage.setItem('blogs', JSON.stringify(state.blogs))
-    localStorage.setItem('drafts', JSON.stringify(state.drafts))
-  }, [state.blogs, state.drafts])
+  async function fetchPublishedBlogs() {
+    try {
+      const api_url = "http://localhost:5000/api"
+      const id = localStorage.getItem("userId")
+      const response = await axios.get(`${api_url}/blogs/published?user_id=${id}`)
+      
+      const blogdata=await response.data
 
-  const value = {
-    ...state,
-    dispatch
+      
+      
+      
+      setPublish(blogdata)
+    } catch (e) {
+      console.error(e)
+    } finally {
+      setLoading(false)
+    }
   }
 
-  return (
-    <BlogContext.Provider value={value}>
-      {children}
-    </BlogContext.Provider>
-  )
+  async function fetchDraftBlogs() {
+    try {
+      const api_url = "http://localhost:5000/api"
+      const id = localStorage.getItem("userId")
+      const response = await axios.get(`${api_url}/blogs/drafts?user_id=${id}`)
+      const blogdata=await response.data
+      
+      setDrafts(blogdata)
+    } catch (e) {
+      console.error(e)
+    }
+  }
+
+  const value = {
+    publish,
+    drafts,
+    companies,
+    selectedCompany,
+    setSelectedCompany,
+    loading,
+    fetchPublishedBlogs,
+    fetchDraftBlogs,
+  }
+
+  return <BlogContext.Provider value={value}>{children}</BlogContext.Provider>
 }
 
-// Custom hook
 export function useBlog() {
   const context = useContext(BlogContext)
   if (!context) {

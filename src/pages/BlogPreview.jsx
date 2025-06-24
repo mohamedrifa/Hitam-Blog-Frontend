@@ -1,16 +1,47 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useBlog } from '../context/BlogContext'
-import { ArrowLeft, Calendar, Building2, User } from 'lucide-react'
+
+import { ArrowLeft,  Building2, User } from 'lucide-react'
+import axios from 'axios'
 
 function BlogPreview() {
   const { blogId } = useParams()
   const navigate = useNavigate()
-  const { blogs } = useBlog()
+  
 
-  const blog = blogs.find(b => b.id === blogId)
+  const [blog,setBlog]=useState(null)
+   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  if (!blog) {
+  useEffect(() => {
+    fetchBlogs()
+   
+  }, [])
+
+  async function fetchBlogs() {
+    try {
+      
+      const api_url = "http://localhost:5000/api"
+      const response = await axios.get(`${api_url}/blogs/${blogId}`)
+      
+      const blogdata=await response.data
+
+      console.log(blogdata);
+      
+      
+      setBlog(blogdata)
+    } catch (e) {
+      console.error(e)
+    } finally {
+      setLoading(false)
+    }
+  }
+  
+
+
+
+
+  if (blog===null) {
     return (
       <div className="h-full flex items-center justify-center">
         <div className="text-center">

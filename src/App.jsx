@@ -7,7 +7,7 @@ import DraftPage from './pages/DraftPage'
 import NewPostPage from './pages/NewPostPage'
 import BlogPreview from './pages/BlogPreview'
 import DraftPreview from './pages/DraftPreview'
-import Dashboard from './pages/Dashboard'
+import Dashboard from './pages/dashboard'
 import AuthForm from './components/Auth-card/Auth-form'
 import Profile from './components/profile' // ✅ Added import
 import ProtectorRoute from './components/ProtectorRoute'
@@ -17,7 +17,7 @@ import ProtectorRoute from './components/ProtectorRoute'
 function App() {
   return (
     <BlogProvider>
-      <div className="min-h-screen bg-gray-50">
+     
         <Routes>
           <Route path="/" element={<AuthForm />} />
 
@@ -32,7 +32,7 @@ function App() {
             <Route path="profile" element={<ProtectorRoute element={<Profile />} />} />
           </Route>
         </Routes>
-      </div>
+
     </BlogProvider>
   )
 }

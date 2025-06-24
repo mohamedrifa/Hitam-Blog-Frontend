@@ -2,15 +2,22 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Calendar, User, Building2 } from 'lucide-react'
 
-function BlogCard({ blog, isDraft = false }) {
+function BlogCard({ blog}) {
   const navigate = useNavigate()
 
+  
+
   const handleClick = () => {
-    if (isDraft) {
-      navigate(`/draft/${blog.id}`)
-    } else {
-      navigate(`/blog/${blog.id}`)
-    }
+
+
+      if (blog.status==='published'){
+
+      navigate(`/app/blog/${blog._id}`)}
+      else{
+
+        navigate(`/app/draft/${blog._id}`)
+
+      }
   }
 
   const formatDate = (dateString) => {
@@ -32,10 +39,10 @@ function BlogCard({ blog, isDraft = false }) {
       onClick={handleClick}
     >
       {/* Blog Image */}
-      {blog.blogImage && (
+      {blog.cover_image_url && (
         <div className="mb-4 overflow-hidden rounded-lg">
           <img
-            src={blog.blogImage}
+            src={blog.cover_image_url}
             alt={blog.title}
             className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
           />
@@ -44,17 +51,13 @@ function BlogCard({ blog, isDraft = false }) {
 
       {/* Author Info */}
       <div className="flex items-center gap-3 mb-4">
-        <img
-          src={blog.profileImage}
-          alt={blog.author}
-          className="w-10 h-10 rounded-full object-cover"
-        />
+        
         <div className="flex-1">
           <h4 className="font-medium text-gray-900">{blog.author}</h4>
           <div className="flex items-center gap-4 text-sm text-gray-500">
             <span className="flex items-center gap-1">
               <Calendar size={14} />
-              {formatDate(blog.createdAt)}
+              {formatDate(blog.updated_at)}
             </span>
             <span className="flex items-center gap-1">
               <Building2 size={14} />
@@ -62,11 +65,7 @@ function BlogCard({ blog, isDraft = false }) {
             </span>
           </div>
         </div>
-        {isDraft && (
-          <span className="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">
-            Draft
-          </span>
-        )}
+        
       </div>
 
       {/* Content */}
@@ -77,7 +76,7 @@ function BlogCard({ blog, isDraft = false }) {
         <p className="text-gray-600 leading-relaxed">
           {truncateContent(blog.content)}
         </p>
-        {blog.content.length > 150 && (
+        {blog.content.length > 10 && (
           <button className="text-primary-600 hover:text-primary-700 font-medium mt-2 text-sm">
             Read More →
           </button>
