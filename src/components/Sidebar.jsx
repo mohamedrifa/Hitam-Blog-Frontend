@@ -40,14 +40,14 @@ function Sidebar({ onClose }) {
       <div className="p-6 border-b border-gray-200 flex justify-between items-center mt-16">
         <div>
           <h1
-            className="text-2xl font-bold text-gray-900 cursor-pointer hover:text-blue-600 transition"
+            className="text-2xl font-bold text-gray-900 cursor-pointer hover:text-[#018002] transition"
             onClick={() => handleNavigate('/app')}
           >
             Blog Platform
           </h1>
           <p className="text-sm text-gray-500 mt-1">Manage your content</p>
           {selectedCompany && (
-            <p className="text-sm text-blue-600 mt-1">
+            <p className="text-sm text-[#018002] mt-1">
               Filtered: {selectedCompany.name}
             </p>
           )}
@@ -75,8 +75,8 @@ function Sidebar({ onClose }) {
                 className={clsx(
                   'flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-colors',
                   {
-                    'bg-blue-100 text-blue-700 font-medium': isActive,
-                    'text-gray-700 hover:bg-gray-100': !isActive,
+                    'bg-[#f5c600]/20 text-[#018002] font-medium': isActive,
+                    'text-gray-700 hover:bg-[#f5c600]/10': !isActive,
                   }
                 )}
                 onClick={() => handleNavigate(item.path)}
@@ -106,8 +106,8 @@ function Sidebar({ onClose }) {
                   className={clsx(
                     'px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors duration-200',
                     selectedCompany?.code === company.code
-                      ? 'bg-blue-100 text-blue-700 font-medium'
-                      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                      ? 'bg-[#f5c600]/20 text-[#018002] font-medium'
+                      : 'text-gray-600 hover:bg-[#f5c600]/10 hover:text-[#018002]'
                   )}
                   onClick={() => handleCompanyFilter(company)}
                 >
@@ -117,7 +117,7 @@ function Sidebar({ onClose }) {
               {selectedCompany && (
                 <button
                   onClick={() => setSelectedCompany(null)}
-                  className="ml-3 px-3 py-1 text-xs font-medium bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+                  className="ml-3 px-3 py-1 text-xs font-medium bg-[#018002] text-white rounded hover:bg-[#015801] transition-colors"
                 >
                   Clear filter
                 </button>

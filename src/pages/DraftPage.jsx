@@ -17,7 +17,7 @@ function DraftPage() {
   const fetchDraftsWithLoader = async () => {
     setLoading(true);
     try {
-      await fetchDraftBlogs(); // This should be fetching and updating `drafts`
+      await fetchDraftBlogs();
     } catch (err) {
       console.error("Error fetching drafts:", err);
     } finally {
@@ -25,9 +25,7 @@ function DraftPage() {
     }
   };
 
-  if (loading) {
-    return <Loading />;
-  }
+  if (loading) return <Loading />;
 
   return (
     <div className="h-full flex flex-col">
@@ -36,7 +34,7 @@ function DraftPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
-              <FileText size={28} className="text-primary-600" />
+              <FileText size={28} className="text-[#018002]" />
               Draft Posts
             </h1>
             <p className="text-gray-600 mt-1">
@@ -46,7 +44,7 @@ function DraftPage() {
 
           <button
             onClick={() => navigate('/app/new-post')}
-            className="btn-primary flex items-center gap-2"
+            className="flex items-center gap-2 bg-[#f5c600] text-white px-4 py-2 rounded-md hover:bg-yellow-500 transition"
           >
             <Plus size={16} />
             New Post
@@ -67,7 +65,7 @@ function DraftPage() {
             </p>
             <button
               onClick={() => navigate('/app/new-post')}
-              className="btn-primary flex items-center gap-2 mx-auto"
+              className="flex items-center gap-2 bg-[#f5c600] text-white px-4 py-2 rounded-md hover:bg-yellow-500 transition mx-auto"
             >
               <Plus size={16} />
               Create Your First Draft
@@ -76,7 +74,7 @@ function DraftPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {drafts.map((draft) => (
-              <BlogCard key={draft.id} blog={draft} isDraft={true} />
+              <BlogCard key={draft._id} blog={draft} isDraft={true} />
             ))}
           </div>
         )}

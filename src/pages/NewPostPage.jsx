@@ -75,8 +75,6 @@ function NewPostPage() {
     }
   };
 
-  
-
   const handlePreview = () => {
     setPreviewData(formData);
     setShowPreview(true);
@@ -108,8 +106,8 @@ function NewPostPage() {
     try {
       setLoading(true);
       setError('');
-      const response = await axios.post(`${api_url}/blogs`, blogData);
-      console.log(response.data);
+      await axios.post(`${api_url}/blogs`, blogData);
+      navigate('/app');
     } catch (err) {
       console.error(err);
       setError(err);
@@ -159,6 +157,7 @@ function NewPostPage() {
         author: "",
         galleryImages: []
       });
+      navigate('/app/drafts');
     } catch (err) {
       console.error(err);
       setError(err);
@@ -181,15 +180,15 @@ function NewPostPage() {
               <ArrowLeft size={20} />
             </button>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Create New Post</h1>
+              <h1 className="text-2xl font-bold text-[#018002]">Create New Post</h1>
               <p className="text-gray-600">Write and publish your thoughts</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={handleSaveDraft} className="btn-secondary flex items-center gap-2">
+            <button onClick={handleSaveDraft} className="flex items-center gap-2 bg-[#f5c600] text-white px-4 py-2 rounded-md hover:bg-[#e6b400] transition">
               <Save size={16} /> Save Draft
             </button>
-            <button onClick={handlePreview} className="btn-primary flex items-center gap-2">
+            <button onClick={handlePreview} className="flex items-center gap-2 bg-[#018002] text-white px-4 py-2 rounded-md hover:bg-green-700 transition">
               <Eye size={16} /> Preview
             </button>
           </div>
@@ -215,7 +214,7 @@ function NewPostPage() {
                   name="company"
                   value={formData.company}
                   onChange={handleInputChange}
-                  className="input-field"
+                  className="input-field border border-gray-300 rounded-md px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#018002]"
                   required
                 >
                   <option value="">Select a Site</option>
@@ -235,7 +234,7 @@ function NewPostPage() {
               name="title"
               value={formData.title}
               onChange={handleInputChange}
-              className="input-field text-xl font-semibold"
+              className="input-field text-xl font-semibold border border-gray-300 rounded-md px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#018002]"
               placeholder="Enter title"
               required
             />
@@ -246,7 +245,7 @@ function NewPostPage() {
             <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
               <Image size={20} /> Cover Image <span className="text-red-500">*</span>
             </h3>
-            <label htmlFor="coverImageUrl" className="inline-block px-4 py-2 bg-blue-600 text-white rounded-md cursor-pointer hover:bg-blue-700 transition">
+            <label htmlFor="coverImageUrl" className="inline-block px-4 py-2 bg-[#018002] text-white rounded-md cursor-pointer hover:bg-green-700 transition">
               Upload Image
             </label>
             <input
@@ -260,7 +259,6 @@ function NewPostPage() {
             />
             {formData.coverImageUrl && (
               <img src={formData.coverImageUrl} alt="Preview" className="mt-4 w-full max-w-xl rounded-lg border border-gray-200 shadow object-contain" />
-
             )}
           </div>
 
@@ -272,7 +270,7 @@ function NewPostPage() {
               value={formData.content}
               onChange={handleInputChange}
               rows={15}
-              className="input-field resize-none text-justify"
+              className="input-field resize-none border border-gray-300 rounded-md px-4 py-2 w-full focus:outline-none focus:ring-2 focus:ring-[#018002] text-justify"
               placeholder="Write your blog content here..."
               required
             />
@@ -288,7 +286,7 @@ function NewPostPage() {
         blog={previewData}
         onPublish={handlePublish}
       />
-    </div>  
+    </div>
   );
 }
 

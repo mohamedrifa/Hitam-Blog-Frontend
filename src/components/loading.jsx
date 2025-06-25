@@ -8,13 +8,12 @@ const Loader = () => {
         visible={true}
         height="80"
         width="80"
-        color="#2563eb"
+        color="#018002" // updated to green
         ariaLabel="triangle-loading"
       />
-      <h1 className="text-2xl font-semibold text-blue-800 tracking-wide animate-pulse transition duration-500 ease-in-out">
-      Loading...
+      <h1 className="text-2xl font-semibold text-[#f5c600] tracking-wide animate-pulse transition duration-500 ease-in-out">
+        Loading...
       </h1>
-
     </div>
   );
 };

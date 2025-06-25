@@ -1,7 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Construction, Eye,EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -26,7 +26,6 @@ const Signup = () => {
 
     setForm({ ...form, [name]: formattedValue });
   };
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -63,7 +62,7 @@ const Signup = () => {
 
   return (
     <>
-      <h2 className="text-2xl font-bold text-center mb-6">Signup</h2>
+      <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Signup</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
@@ -72,7 +71,7 @@ const Signup = () => {
           value={fullName}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#018002]"
         />
         <input
           type="email"
@@ -81,20 +80,20 @@ const Signup = () => {
           value={email}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#018002]"
         />
         <div className='relative'>
           <input
-          type={showPassword ? 'text' : 'password'}
-          name="password"
-          placeholder="Create password"
-          value={password}
-          onChange={handleChange}
-          required
-          minLength={8}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
-        />
-        <div
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            placeholder="Create password"
+            value={password}
+            onChange={handleChange}
+            required
+            minLength={8}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#018002] pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
+          />
+          <div
             className="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500"
             onClick={() => setShowPassword(!showPassword)}
           >
@@ -110,14 +109,13 @@ const Signup = () => {
             onChange={handleChange}
             required
             minLength={6}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#018002] pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
           />
-          
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white py-2 rounded-md hover:from-cyan-600 hover:to-teal-600 transition disabled:opacity-50"
+          className="w-full bg-[#f5c600] text-black font-semibold py-3 rounded-md hover:bg-[#018002] hover:text-white transition disabled:opacity-50"
         >
           {loading ? 'Signing up...' : 'Sign Up'}
         </button>

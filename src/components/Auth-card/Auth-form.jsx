@@ -10,7 +10,7 @@ export default function AuthForm() {
       <div className="relative w-full max-w-5xl mx-4 md:mx-auto h-auto md:h-[550px] bg-white/90 backdrop-blur-md shadow-2xl rounded-md flex flex-col md:flex-row overflow-hidden">
         
         {/* Desktop Left Panel */}
-        <div className="hidden md:flex w-1/2 bg-gradient-to-br from-cyan-500 to-teal-500 text-white flex-col justify-center items-center p-10 transition-all duration-700 ease-in-out">
+        <div className="hidden md:flex w-1/2 bg-gradient-to-br from-[#f5c600] to-[#018002] text-white flex-col justify-center items-center p-10 transition-all duration-700 ease-in-out">
           {isSignUp ? (
             <>
               <h2 className="text-3xl font-bold mb-2 drop-shadow">Welcome Back!</h2>
@@ -19,7 +19,7 @@ export default function AuthForm() {
                 login with your personal info
               </p>
               <button
-                className="px-6 py-2 bg-white text-teal-600 font-semibold rounded-full hover:bg-teal-100 transition shadow"
+                className="px-6 py-2 bg-white text-[#018002] font-semibold rounded-full hover:bg-[#f5c600] transition shadow"
                 onClick={() => setIsSignUp(false)}
               >
                 Login
@@ -33,7 +33,7 @@ export default function AuthForm() {
                 to create your account
               </p>
               <button
-                className="px-6 py-2 bg-white text-teal-600 font-semibold rounded-full hover:bg-teal-100 transition shadow"
+                className="px-6 py-2 bg-white text-[#018002] font-semibold rounded-full hover:bg-[#f5c600] transition shadow"
                 onClick={() => setIsSignUp(true)}
               >
                 Sign Up
@@ -45,7 +45,6 @@ export default function AuthForm() {
         {/* Right Panel */}
         <div className="w-full md:w-1/2 bg-white flex flex-col justify-center items-center px-6 py-8 md:px-10 animate-fadeIn">
           <div className="w-full max-w-sm">
-            {/* Removed heading in mobile */}
             {isSignUp ? <Signup /> : <Login />}
 
             {/* Mobile Toggle */}
@@ -54,7 +53,7 @@ export default function AuthForm() {
                 <p className="text-sm">
                   Already have an account?{' '}
                   <button
-                    className="text-cyan-600 font-semibold hover:underline"
+                    className="text-[#018002] font-semibold hover:underline"
                     onClick={() => setIsSignUp(false)}
                   >
                     Login
@@ -64,7 +63,7 @@ export default function AuthForm() {
                 <p className="text-sm">
                   Don’t have an account?{' '}
                   <button
-                    className="text-cyan-600 font-semibold hover:underline"
+                    className="text-[#018002] font-semibold hover:underline"
                     onClick={() => setIsSignUp(true)}
                   >
                     Sign Up
