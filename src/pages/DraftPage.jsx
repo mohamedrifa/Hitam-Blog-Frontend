@@ -1,19 +1,33 @@
-import React, { useEffect } from 'react'
-import { useBlog } from '../context/BlogContext'
-import BlogCard from '../components/BlogCard'
-import { FileText, Plus } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import React, { useEffect, useState } from 'react';
+import { useBlog } from '../context/BlogContext';
+import BlogCard from '../components/BlogCard';
+import { FileText, Plus } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import Loading from '../components/loading';
 
 function DraftPage() {
-  const { drafts,fetchDraftBlogs } = useBlog()
-  const navigate = useNavigate()
+  const { drafts, fetchDraftBlogs } = useBlog();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
-  useEffect(()=>{
-    fetchDraftBlogs()
-  },[])
+  useEffect(() => {
+    fetchDraftsWithLoader();
+  }, []);
 
+  const fetchDraftsWithLoader = async () => {
+    setLoading(true);
+    try {
+      await fetchDraftBlogs(); // This should be fetching and updating `drafts`
+    } catch (err) {
+      console.error("Error fetching drafts:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div className="h-full flex flex-col">
@@ -29,8 +43,8 @@ function DraftPage() {
               {drafts.length} {drafts.length === 1 ? 'draft' : 'drafts'} saved
             </p>
           </div>
-          
-          <button 
+
+          <button
             onClick={() => navigate('/app/new-post')}
             className="btn-primary flex items-center gap-2"
           >
@@ -51,7 +65,7 @@ function DraftPage() {
             <p className="text-gray-500 mb-6">
               Start writing a new post and save it as a draft to see it here.
             </p>
-            <button 
+            <button
               onClick={() => navigate('/app/new-post')}
               className="btn-primary flex items-center gap-2 mx-auto"
             >
@@ -68,7 +82,7 @@ function DraftPage() {
         )}
       </div>
     </div>
-  )
+  );
 }
 
-export default DraftPage
+export default DraftPage;

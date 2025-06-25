@@ -1,47 +1,39 @@
-import React, { useEffect, useState } from 'react'
-import { useBlog } from '../context/BlogContext'
-import BlogCard from '../components/BlogCard'
+import React, { useEffect, useState } from 'react';
+import { useBlog } from '../context/BlogContext';
+import BlogCard from '../components/BlogCard';
 import Loading from '../components/loading';
-import axios from 'axios'
-
+import axios from 'axios';
 
 function HomePage() {
-  const {  selectedCompany } = useBlog()
-  const[blogs,setBlogs]=useState([])
-   const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
-
-
+  const { selectedCompany } = useBlog();
+  const [blogs, setBlogs] = useState([]);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetchBlogs()
-  
-  }, [])
+    fetchBlogs();
+  }, []);
 
   async function fetchBlogs() {
+    setLoading(true); // Show loading spinner
     try {
-      const api_url = "http://localhost:5000/api"
-      const id = localStorage.getItem("userId")
-      const response = await axios.get(`${api_url}/blogs/all?user_id=${id}`)
-      
-      const blogdata=await response.data
-
+      const api_url = "http://localhost:5000/api";
+      const id = localStorage.getItem("userId");
+      const response = await axios.get(`${api_url}/blogs/all?user_id=${id}`);
+      const blogdata = await response.data;
       console.log(blogdata);
-      
-      
-      setBlogs(blogdata)
+      setBlogs(blogdata);
     } catch (e) {
-      console.error(e)
+      console.error(e);
+      setError('Failed to fetch blogs.');
     } finally {
-      setLoading(false)
+      setLoading(false); // Hide loading spinner
     }
   }
 
-
-
   const filteredBlogs = selectedCompany
     ? blogs.filter(blog => blog.website_code === selectedCompany.code)
-    : blogs
+    : blogs;
 
   if (loading) {
     return <Loading />;
@@ -75,20 +67,20 @@ function HomePage() {
             <h3 className="text-lg font-medium text-gray-900 mb-2">No posts found</h3>
             <p className="text-gray-500">
               {selectedCompany 
-                ? `No posts found for ${selectedCompany.name}. Try selecting a different company.`
+                ? `No posts found for ${selectedCompany.name}. Try selecting a different company.` 
                 : 'No posts have been published yet. Create your first post to get started.'}
             </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {filteredBlogs.map((blog) => (
-              <BlogCard key={blog._id}blog={blog} />
+              <BlogCard key={blog._id} blog={blog} />
             ))}
           </div>
         )}
       </div>
     </div>
-  )
+  );
 }
 
-export default HomePage
+export default HomePage;
