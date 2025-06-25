@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import PreviewModal from '../components/PreviewModal';
 import { Save, Eye, ArrowLeft, Image, User } from 'lucide-react';
+import Loading from '../components/loading';
 
 function NewPostPage() {
   const navigate = useNavigate();
@@ -189,7 +190,9 @@ function NewPostPage() {
     }
   };
 
-  if (loading) return <p>Loading ......</p>;
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div className="h-full flex flex-col bg-white">

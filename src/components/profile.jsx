@@ -3,6 +3,7 @@ import { UserCircle } from 'lucide-react';
 import axios from 'axios';
 import { ActionButton, LabeledInput } from './Button';
 import { useBlog } from '../context/BlogContext';
+import Loading from '../components/loading';
 
 const ProfilePage = () => {
   
@@ -46,7 +47,7 @@ const ProfilePage = () => {
   };
 
   if (loading) {
-    return <p>Loading...</p>;
+    return <Loading />;
   }
 
   const { newPassword, currentPassword } = password;

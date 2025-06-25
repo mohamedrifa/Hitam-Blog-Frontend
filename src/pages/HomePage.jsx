@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { useBlog } from '../context/BlogContext'
 import BlogCard from '../components/BlogCard'
+import Loading from '../components/loading';
 import axios from 'axios'
+
 
 function HomePage() {
   const {  selectedCompany } = useBlog()
@@ -41,9 +43,9 @@ function HomePage() {
     ? blogs.filter(blog => blog.website_code === selectedCompany.code)
     : blogs
 
-  if (loading){
-    return <p>Loading.....</p>
-  }  
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div className="h-full flex flex-col">

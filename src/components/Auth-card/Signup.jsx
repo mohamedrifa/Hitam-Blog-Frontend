@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Eye,EyeOff } from 'lucide-react';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -78,16 +79,24 @@ const Signup = () => {
           required
           className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
         />
-        <input
+        <div className='relative'>
+          <input
           type={showPassword ? 'text' : 'password'}
           name="password"
           placeholder="Create password"
           value={password}
           onChange={handleChange}
           required
-          minLength={6}
-          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          minLength={8}
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
         />
+        <div
+            className="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </div>
+        </div>
         <div className="relative">
           <input
             type={showPassword ? 'text' : 'password'}
@@ -97,14 +106,9 @@ const Signup = () => {
             onChange={handleChange}
             required
             minLength={6}
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
           />
-          <span
-            className="absolute right-3 top-2.5 cursor-pointer text-gray-600"
-            onClick={() => setShowPassword(!showPassword)}
-          >
-            {showPassword ? '🙈' : '👁️'}
-          </span>
+          
         </div>
         <button
           type="submit"

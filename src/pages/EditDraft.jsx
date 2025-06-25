@@ -4,6 +4,7 @@ import axios from 'axios';
 import PreviewModal from '../components/PreviewModal';
 import { Save, Eye, ArrowLeft, Image, User } from 'lucide-react';
 import { useBlog } from '../context/BlogContext';
+import Loading from '../components/loading';
 
 function EditDraft() {
   const navigate = useNavigate();
@@ -214,7 +215,9 @@ function EditDraft() {
     }
   };
 
-  if (loading) return <p>Loading ......</p>;
+  if (loading){
+    return <Loading />;
+  }
 
   return (
     <div className="h-full flex flex-col bg-white">

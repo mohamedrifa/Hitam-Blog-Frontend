@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
 import axios from 'axios';
+import { Eye, EyeOff } from 'lucide-react';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -12,18 +12,14 @@ const Login = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit =  async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const api_url="http://localhost:5000/api"
-   
-   const response = await axios.post(`${api_url}/auth/login`, form)
+    const api_url = 'http://localhost:5000/api';
 
-   const data=await response.data
+    const response = await axios.post(`${api_url}/auth/login`, form);
+    const data = await response.data;
 
-
-   
-    localStorage.setItem("userId",data.user_id);
-
+    localStorage.setItem('userId', data.user_id);
     navigate('/app');
   };
 
@@ -40,6 +36,7 @@ const Login = () => {
           required
           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 transition"
         />
+
         <div className="relative">
           <input
             type={showPassword ? 'text' : 'password'}
@@ -48,16 +45,17 @@ const Login = () => {
             value={form.password}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
           />
-          <button
-            type="button"
-            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+          <div
+            className="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500"
             onClick={() => setShowPassword(!showPassword)}
           >
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-          </button>
+          </div>
         </div>
+
+        {/* Forgot Password */}
         <div className="text-right text-sm">
           <a href="#" className="text-cyan-600 hover:underline">
             Forgot password?
