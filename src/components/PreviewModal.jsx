@@ -52,14 +52,14 @@ function PreviewModal({ isOpen, onClose, blog, onPublish }) {
             {/* Author Info */}
             <div className="flex items-center gap-4 mb-6">
               <img
-                src={blog.profileImage}
+                src={blog.profileImage || "https://icons.veryicon.com/png/o/miscellaneous/two-color-icon-library/user-286.png"}
                 alt={blog.author}
                 className="w-12 h-12 rounded-full object-cover"
               />
               <div>
                 <h4 className="font-semibold text-gray-900">{blog.author}</h4>
                 <div className="flex items-center gap-4 text-sm text-gray-500">
-                  <span>{formatDate(blog.createdAt)}</span>
+                  <span>{formatDate(new Date())}</span>    
                   <span className="px-2 py-1 bg-primary-100 text-primary-700 rounded-full text-xs font-medium">
                     {blog.company}
                   </span>
@@ -73,7 +73,7 @@ function PreviewModal({ isOpen, onClose, blog, onPublish }) {
             </h1>
 
             {/* Content */}
-            <div className="prose prose-lg max-w-none">
+            <div className="prose prose-lg max-w-none text-justify">
               <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
                 {blog.content}
               </p>

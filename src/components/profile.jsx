@@ -7,13 +7,12 @@ import Loading from '../components/loading';
 
 const ProfilePage = () => {
   
-  const [loading, setLoading] = useState(true);
+
   const [password, setPassword] = useState({ currentPassword: "", newPassword: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState('');
+  const {user,loading,setLoading}=useBlog()
 
-  
-  const {user}=useBlog()
 
   const handleChange = (e) => {
     setPassword({ ...password, [e.target.name]: e.target.value });

@@ -71,14 +71,6 @@ function EditDraft() {
   }
 }
 
-  
-  
-
-
-
-      
-     
-   
 
   const handleInputChange = (e) => {
     const { name, value, files } = e.target;
@@ -324,39 +316,6 @@ function EditDraft() {
               required
             />
             <p className="text-sm text-gray-500 mt-2">{formData.content.lenght} characters</p>
-          </div>
-
-          {/* Gallery Images */}
-          <div className="card">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Image size={20} /> Gallery Images (max 3)
-            </h3>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleAddGalleryImage(e.target.files[0])}
-              className="mb-4"
-              disabled={formData.galleryImages.length >= 3}
-            />
-            {formData.galleryImages.map((img, index) => (
-              <div key={index} className="mb-4 border p-2 rounded-md">
-                <img src={img.image_url} alt={img.alt_text || `gallery-${index}`} className="w-32 h-20 object-cover rounded mb-2" />
-                <input
-                  type="text"
-                  placeholder="Alt text"
-                  className="input-field mb-1"
-                  value={img.alt_text}
-                  onChange={(e) => updateGalleryImage(index, 'alt_text', e.target.value)}
-                />
-                <input
-                  type="text"
-                  placeholder="Caption"
-                  className="input-field"
-                  value={img.caption}
-                  onChange={(e) => updateGalleryImage(index, 'caption', e.target.value)}
-                />
-              </div>
-            ))}
           </div>
         </div>
       </div>

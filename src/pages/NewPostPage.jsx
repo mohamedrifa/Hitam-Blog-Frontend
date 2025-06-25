@@ -75,30 +75,7 @@ function NewPostPage() {
     }
   };
 
-  const handleAddGalleryImage = (file) => {
-    if (formData.galleryImages.length >= 3) return;
-
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setFormData(prev => ({
-        ...prev,
-        galleryImages: [
-          ...prev.galleryImages,
-          { image_url: reader.result, caption: '', alt_text: '' }
-        ]
-      }));
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const updateGalleryImage = (index, field, value) => {
-    const updated = [...formData.galleryImages];
-    updated[index][field] = value;
-    setFormData(prev => ({
-      ...prev,
-      galleryImages: updated
-    }));
-  };
+  
 
   const handlePreview = () => {
     setPreviewData(formData);
@@ -282,7 +259,8 @@ function NewPostPage() {
               className="hidden"
             />
             {formData.coverImageUrl && (
-              <img src={formData.coverImageUrl} alt="Preview" className="mt-2 w-48 h-32 object-cover rounded" />
+              <img src={formData.coverImageUrl} alt="Preview" className="mt-4 w-full max-w-xl rounded-lg border border-gray-200 shadow object-contain" />
+
             )}
           </div>
 
@@ -294,44 +272,11 @@ function NewPostPage() {
               value={formData.content}
               onChange={handleInputChange}
               rows={15}
-              className="input-field resize-none"
+              className="input-field resize-none text-justify"
               placeholder="Write your blog content here..."
               required
             />
             <p className="text-sm text-gray-500 mt-2">{formData.content.length} characters</p>
-          </div>
-
-          {/* Gallery Images */}
-          <div className="card">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Image size={20} /> Gallery Images (max 3)
-            </h3>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleAddGalleryImage(e.target.files[0])}
-              className="mb-4"
-              disabled={formData.galleryImages.length >= 3}
-            />
-            {formData.galleryImages.map((img, index) => (
-              <div key={index} className="mb-4 border p-2 rounded-md">
-                <img src={img.image_url} alt={img.alt_text || `gallery-${index}`} className="w-32 h-20 object-cover rounded mb-2" />
-                <input
-                  type="text"
-                  placeholder="Alt text"
-                  className="input-field mb-1"
-                  value={img.alt_text}
-                  onChange={(e) => updateGalleryImage(index, 'alt_text', e.target.value)}
-                />
-                <input
-                  type="text"
-                  placeholder="Caption"
-                  className="input-field"
-                  value={img.caption}
-                  onChange={(e) => updateGalleryImage(index, 'caption', e.target.value)}
-                />
-              </div>
-            ))}
           </div>
         </div>
       </div>
@@ -343,7 +288,7 @@ function NewPostPage() {
         blog={previewData}
         onPublish={handlePublish}
       />
-    </div>
+    </div>  
   );
 }
 

@@ -106,6 +106,7 @@ export function BlogProvider({ children }) {
     loading,
     fetchPublishedBlogs,
     fetchDraftBlogs,
+    setLoading,
   }
 
   return <BlogContext.Provider value={value}>{children}</BlogContext.Provider>

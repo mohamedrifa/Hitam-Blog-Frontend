@@ -1,7 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Eye,EyeOff } from 'lucide-react';
+import { Construction, Eye,EyeOff } from 'lucide-react';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -18,8 +18,15 @@ const Signup = () => {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    const formattedValue = name === 'fullName'
+      ? value.replace(/\b\w/g, char => char.toUpperCase())
+      : value;
+
+    setForm({ ...form, [name]: formattedValue });
   };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -56,10 +63,7 @@ const Signup = () => {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-center mb-6">Signup</h2>
-
-      {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
-
+      <h2 className="text-2xl font-bold text-center mb-6">Signup</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
@@ -117,6 +121,7 @@ const Signup = () => {
         >
           {loading ? 'Signing up...' : 'Sign Up'}
         </button>
+        {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
       </form>
     </>
   );

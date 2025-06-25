@@ -7,6 +7,8 @@ const Login = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ email: '', password: '' });
+  const [loading, setLoading] = useState(false); 
+  const [error, setError] = useState('');     
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -16,16 +18,24 @@ const Login = () => {
     e.preventDefault();
     const api_url = 'http://localhost:5000/api';
 
-    const response = await axios.post(`${api_url}/auth/login`, form);
-    const data = await response.data;
-
-    localStorage.setItem('userId', data.user_id);
-    navigate('/app');
+    try {
+      setLoading(true);
+      setError('');
+      const response = await axios.post(`${api_url}/auth/login`, form);
+      const data = response.data;
+      localStorage.setItem('userId', data.user_id);
+      navigate('/app');
+    } catch (err) {
+      console.error(err);
+      setError('Login failed. Please check your credentials.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-center mb-6 text-gray-800">Login</h2>
+      <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Login</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="email"
@@ -55,7 +65,6 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Forgot Password */}
         <div className="text-right text-sm">
           <a href="#" className="text-cyan-600 hover:underline">
             Forgot password?
@@ -63,10 +72,12 @@ const Login = () => {
         </div>
         <button
           type="submit"
-          className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white py-3 rounded-lg hover:from-cyan-600 hover:to-teal-600 transition font-medium"
+          disabled={loading}
+          className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white py-3 rounded-lg hover:from-cyan-600 hover:to-teal-600 transition disabled:opacity-50"
         >
-          Login
+          {loading ? 'Logging in...' : 'Login'}
         </button>
+        {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
       </form>
     </>
   );

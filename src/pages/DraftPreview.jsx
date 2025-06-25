@@ -33,10 +33,6 @@ function DraftPreview() {
     }
   }
   
-
-
-
-
   if (!draft) {
     return (
       <div className="h-full flex items-center justify-center">
@@ -162,11 +158,12 @@ function DraftPreview() {
           </h1>
 
           {/* Content */}
-          <div className="prose prose-xl max-w-none">
+          <div className="prose prose-xl max-w-none text-justify">
             <div className="text-gray-700 leading-relaxed whitespace-pre-wrap text-lg">
               {draft.content}
             </div>
           </div>
+
 
           {/* Footer */}
           <div className="mt-12 pt-8 border-t border-gray-200">
