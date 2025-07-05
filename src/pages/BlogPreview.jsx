@@ -26,6 +26,9 @@ function BlogPreview() {
 
   async function fetchBlog() {
     try {
+
+
+      
       const response = await axios.get(`http://localhost:5000/api/blogs/${blogId}`);
       const blog = await response.data;
       
