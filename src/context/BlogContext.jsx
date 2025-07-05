@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import axios from 'axios'
 
+
 const BlogContext = createContext()
 
 export function BlogProvider({ children }) {
@@ -27,7 +28,9 @@ export function BlogProvider({ children }) {
 
   async function fetchData() {
     try {
-      const api_url = "http://localhost:5000/api";
+      const api_url =import.meta.env.VITE_API_URL;
+
+      
       const id = localStorage.getItem("userId");
       const response = await axios.get(`${api_url}/auth/user/${id}`);
       setUser(response.data);
@@ -47,7 +50,7 @@ export function BlogProvider({ children }) {
 
   async function fetchPublishedBlogs() {
     try {
-      const api_url = "http://localhost:5000/api"
+      const api_url = import.meta.env.VITE_API_URL;
       const id = localStorage.getItem("userId")
       const response = await axios.get(`${api_url}/blogs/published?user_id=${id}`)
       
@@ -66,7 +69,7 @@ export function BlogProvider({ children }) {
 
   async function fetchDraftBlogs() {
     try {
-      const api_url = "http://localhost:5000/api"
+      const api_url = import.meta.env.VITE_API_URL
       const id = localStorage.getItem("userId")
       const response = await axios.get(`${api_url}/blogs/drafts?user_id=${id}`)
       const blogdata=await response.data
@@ -80,7 +83,7 @@ export function BlogProvider({ children }) {
 
   async function fetchBlogs() {
     try {
-      const api_url = "http://localhost:5000/api"
+      const api_url = import.meta.env.VITE_API_URL;
       const id = localStorage.getItem("userId")
       const response = await axios.get(`${api_url}/blogs/`)
       const blogdata=await response.data

@@ -16,7 +16,7 @@ const ProfilePage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const api_url = "http://localhost:5000/api";
+    const api_url = process.env.REACT_APP_API_URL;
     setError(null);
     setSuccess('');
 
