@@ -16,7 +16,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const api_url = 'http://localhost:5000/api';
+    const api_url = import.meta.env.VITE_API_URL;
 
     try {
       setLoading(true);
