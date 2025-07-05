@@ -1,25 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  Search, Filter, User, LogOut, ChevronDown,
+  User, LogOut, ChevronDown,
   Home, PenTool, FileText, BarChart3, Menu
 } from 'lucide-react'
 
-const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
+const Navbar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
   const profileRef = useRef(null)
-  const filterRef = useRef(null)
   const navigate = useNavigate()
 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setIsProfileOpen(false)
-      }
-      if (filterRef.current && !filterRef.current.contains(event.target)) {
-        setIsFilterOpen(false)
       }
     }
 
@@ -45,60 +40,6 @@ const Navbar = ({ searchQuery, setSearchQuery, dateFilter, setDateFilter }) => {
 
           {/* Right side controls */}
           <div className="flex items-center space-x-4">
-            {/* Search & Filter */}
-            <div className="hidden sm:flex items-center space-x-4">
-              {/* Search */}
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Search className="h-4 w-4 text-gray-400" />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search by Author..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="block w-64 pl-10 pr-3 py-2 border border-gray-300 rounded-md text-sm"
-                />
-              </div>
-
-              {/* Filter */}
-              <div className="relative" ref={filterRef}>
-                <button
-                  onClick={() => setIsFilterOpen(!isFilterOpen)}
-                  className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm"
-                >
-                  <Filter className="h-4 w-4 mr-2" />
-                  Filter
-                  <ChevronDown className="h-4 w-4 ml-1" />
-                </button>
-
-                {isFilterOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5">
-                    <div className="py-1 px-4">
-                      <label className="block text-xs font-medium text-gray-500 uppercase mb-2">
-                        Filter by Date
-                      </label>
-                      <input
-                        type="date"
-                        value={dateFilter}
-                        onChange={(e) => setDateFilter(e.target.value)}
-                        className="w-full border border-gray-300 rounded-md px-3 py-1 text-sm"
-                      />
-                      <button
-                        onClick={() => {
-                          setDateFilter('')
-                          setIsFilterOpen(false)
-                        }}
-                        className="w-full text-left mt-2 px-2 py-1 text-sm text-gray-700 hover:bg-gray-100"
-                      >
-                        Clear Filter
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
             {/* Mobile Menu */}
             <div className="sm:hidden relative">
               <button

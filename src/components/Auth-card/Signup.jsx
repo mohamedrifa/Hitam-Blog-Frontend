@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -17,7 +18,13 @@ const Signup = () => {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    const formattedValue = name === 'fullName'
+      ? value.replace(/\b\w/g, char => char.toUpperCase())
+      : value;
+
+    setForm({ ...form, [name]: formattedValue });
   };
 
   const handleSubmit = async (e) => {
@@ -55,10 +62,7 @@ const Signup = () => {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-center mb-6">Signup</h2>
-
-      {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
-
+      <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">Signup</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"
@@ -67,7 +71,7 @@ const Signup = () => {
           value={fullName}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#018002]"
         />
         <input
           type="email"
@@ -76,18 +80,26 @@ const Signup = () => {
           value={email}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#018002]"
         />
-        <input
-          type={showPassword ? 'text' : 'password'}
-          name="password"
-          placeholder="Create password"
-          value={password}
-          onChange={handleChange}
-          required
-          minLength={6}
-          className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
-        />
+        <div className='relative'>
+          <input
+            type={showPassword ? 'text' : 'password'}
+            name="password"
+            placeholder="Create password"
+            value={password}
+            onChange={handleChange}
+            required
+            minLength={8}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#018002] pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
+          />
+          <div
+            className="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </div>
+        </div>
         <div className="relative">
           <input
             type={showPassword ? 'text' : 'password'}
@@ -97,22 +109,17 @@ const Signup = () => {
             onChange={handleChange}
             required
             minLength={6}
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-400"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#018002] pr-12 transition appearance-none [&::-ms-reveal]:hidden [&::-ms-clear]:hidden"
           />
-          <span
-            className="absolute right-3 top-2.5 cursor-pointer text-gray-600"
-            onClick={() => setShowPassword(!showPassword)}
-          >
-            {showPassword ? '🙈' : '👁️'}
-          </span>
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white py-2 rounded-md hover:from-cyan-600 hover:to-teal-600 transition disabled:opacity-50"
+          className="w-full bg-[#f5c600] text-black font-semibold py-3 rounded-md hover:bg-[#018002] hover:text-white transition disabled:opacity-50"
         >
           {loading ? 'Signing up...' : 'Sign Up'}
         </button>
+        {error && <p className="text-red-500 text-sm mb-4 text-center">{error}</p>}
       </form>
     </>
   );

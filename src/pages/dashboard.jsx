@@ -7,6 +7,7 @@ import {
 import { FileText, Calendar, Edit, Clock } from 'lucide-react';
 import StatsCard from '../components/StatsCard';
 import { useBlog } from '../context/BlogContext';
+import Loading from '../components/loading';
 
 // Utility to calculate % trend
 const getTrend = (current, previous) => {
@@ -140,7 +141,9 @@ const Dashboard = () => {
     };
   });
 
-  if (loading) return <div className="p-8 text-gray-700">Loading dashboard...</div>;
+   if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-white">

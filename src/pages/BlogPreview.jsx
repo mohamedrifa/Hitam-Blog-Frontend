@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Building2, User } from 'lucide-react';
 import axios from 'axios';
 import { useBlog } from '../context/BlogContext';
+import Loading from '../components/loading';
 
 const companyMap = {
   'hitam-vidhya': 'Hitam Vidhya',
@@ -43,16 +44,8 @@ function BlogPreview() {
   }
 
   if (loading) {
-    return (
-      <div className="h-full flex items-center justify-center">
-        <p className="text-gray-600 text-lg">Loading...</p>
-      </div>
-    );
+    return <Loading />;
   }
-
-
-  
-  
 
   if (!blog) {
     return (

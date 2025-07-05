@@ -1,41 +1,34 @@
-import React from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Calendar, User, Building2 } from 'lucide-react'
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Calendar, User, Building2 } from 'lucide-react';
 
-function BlogCard({ blog}) {
-  const navigate = useNavigate()
-
-  
+function BlogCard({ blog }) {
+  const navigate = useNavigate();
 
   const handleClick = () => {
-
-
-      if (blog.status==='published'){
-
-      navigate(`/app/blog/${blog._id}`)}
-      else{
-
-        navigate(`/app/draft/${blog._id}`)
-
-      }
-  }
+    if (blog.status === 'published') {
+      navigate(`/app/blog/${blog._id}`);
+    } else {
+      navigate(`/app/draft/${blog._id}`);
+    }
+  };
 
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
-      day: 'numeric'
-    })
-  }
+      day: 'numeric',
+    });
+  };
 
   const truncateContent = (content, maxLength = 150) => {
-    if (content.length <= maxLength) return content
-    return content.substring(0, maxLength) + '...'
-  }
+    if (content.length <= maxLength) return content;
+    return content.substring(0, maxLength) + '...';
+  };
 
   return (
-    <article 
-      className="card cursor-pointer group animate-fade-in"
+    <article
+      className="card cursor-pointer group animate-fade-in shadow hover:shadow-md transition"
       onClick={handleClick}
     >
       {/* Blog Image */}
@@ -51,9 +44,8 @@ function BlogCard({ blog}) {
 
       {/* Author Info */}
       <div className="flex items-center gap-3 mb-4">
-        
         <div className="flex-1">
-          <h4 className="font-medium text-gray-900">{blog.author}</h4>
+          <h4 className="font-medium text-[#018002]">{blog.author}</h4>
           <div className="flex items-center gap-4 text-sm text-gray-500">
             <span className="flex items-center gap-1">
               <Calendar size={14} />
@@ -65,25 +57,25 @@ function BlogCard({ blog}) {
             </span>
           </div>
         </div>
-        
       </div>
 
-      {/* Content */}
+      {/* Blog Content */}
       <div>
-        <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors">
+        <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-[#018002] transition-colors">
           {blog.title}
         </h3>
-        <p className="text-gray-600 leading-relaxed">
+        <p className="text-gray-700 leading-relaxed">
           {truncateContent(blog.content)}
         </p>
+
         {blog.content.length > 10 && (
-          <button className="text-primary-600 hover:text-primary-700 font-medium mt-2 text-sm">
+          <button className="text-[#f5c600] hover:text-[#018002] font-medium mt-2 text-sm transition-colors">
             Read More →
           </button>
         )}
       </div>
     </article>
-  )
+  );
 }
 
-export default BlogCard
+export default BlogCard;

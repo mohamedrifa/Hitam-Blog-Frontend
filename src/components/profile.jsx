@@ -1,18 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { UserCircle } from 'lucide-react';
 import axios from 'axios';
-import { ActionButton, LabeledInput } from './Button';
 import { useBlog } from '../context/BlogContext';
+import Loading from '../components/loading';
 
 const ProfilePage = () => {
-  
-  const [loading, setLoading] = useState(true);
   const [password, setPassword] = useState({ currentPassword: "", newPassword: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState('');
-
-  
-  const {user}=useBlog()
+  const { user, loading, setLoading } = useBlog();
 
   const handleChange = (e) => {
     setPassword({ ...password, [e.target.name]: e.target.value });
@@ -32,7 +28,6 @@ const ProfilePage = () => {
       };
 
       setLoading(true);
-
       const response = await axios.post(`${api_url}/auth/change-password`, formdata);
       setSuccess("Password updated successfully!");
       setPassword({ currentPassword: '', newPassword: '' });
@@ -45,16 +40,15 @@ const ProfilePage = () => {
     }
   };
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+  if (loading) return <Loading />;
 
   const { newPassword, currentPassword } = password;
 
   return (
     <div className="font-sans bg-gray-100 min-h-screen p-6">
-      <div className="flex flex-col sm:flex-row items-center bg-blue-600 text-white p-6 rounded-xl shadow-md gap-4">
-        <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center text-blue-600">
+      {/* Header Section */}
+      <div className="flex flex-col sm:flex-row items-center bg-[#018002] text-white p-6 rounded-xl shadow-md gap-4">
+        <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center text-[#018002]">
           <UserCircle size={64} />
         </div>
         <div className="text-center sm:text-left">
@@ -63,29 +57,52 @@ const ProfilePage = () => {
         </div>
       </div>
 
+      {/* Form Section */}
       <div className="flex flex-col lg:flex-row gap-6 mt-10">
         <Card title="Account Settings">
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} className="space-y-4">
             {error && <p className="text-red-600">{error}</p>}
-            {success && <p className="text-green-600">{success}</p>}
+            {success && <p className="text-[#018002]">{success}</p>}
 
-            <LabeledInput
-              label="Current Password"
-              placeholder="Enter current password"
-              name="currentPassword"
-              value={currentPassword}
-              type="password"
-              handleChange={handleChange}
-            />
-            <LabeledInput
-              label="New Password"
-              placeholder="Enter new password"
-              name="newPassword"
-              value={newPassword}
-              type="password"
-              handleChange={handleChange}
-            />
-            <ActionButton text="Update Password" type="submit" />
+            {/* Current Password */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Current Password
+              </label>
+              <input
+                type="password"
+                name="currentPassword"
+                value={currentPassword}
+                onChange={handleChange}
+                required
+                placeholder="Enter current password"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#f5c600] transition"
+              />
+            </div>
+
+            {/* New Password */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                New Password
+              </label>
+              <input
+                type="password"
+                name="newPassword"
+                value={newPassword}
+                onChange={handleChange}
+                required
+                placeholder="Enter new password"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#f5c600] transition"
+              />
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full bg-[#f5c600] hover:bg-[#018002] text-black hover:text-white font-semibold py-3 rounded-lg transition duration-300"
+            >
+              Update Password
+            </button>
           </form>
         </Card>
       </div>
@@ -93,9 +110,10 @@ const ProfilePage = () => {
   );
 };
 
+// Card Wrapper
 const Card = ({ title, children }) => (
   <div className="flex-1 bg-white p-6 rounded-xl shadow-md">
-    <div className="border-b pb-3 mb-4 font-semibold text-gray-800 text-lg">{title}</div>
+    <div className="border-b pb-3 mb-4 font-semibold text-[#018002] text-lg">{title}</div>
     {children}
   </div>
 );
