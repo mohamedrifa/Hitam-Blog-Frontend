@@ -81,7 +81,7 @@ const Navbar = () => {
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
                 className="flex items-center text-sm rounded-full focus:outline-none"
               >
-                <div className="h-8 w-8 rounded-full bg-primary-500 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-full bg-green-700 flex items-center justify-center">
                   <User className="h-5 w-5 text-white" />
                 </div>
                 <ChevronDown className="h-4 w-4 ml-1 text-gray-400" />

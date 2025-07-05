@@ -27,6 +27,8 @@ export function BlogProvider({ children }) {
   }, []);
 
   async function fetchData() {
+
+    setLoading(true)
     try {
       const api_url =import.meta.env.VITE_API_URL;
 
@@ -105,6 +107,7 @@ export function BlogProvider({ children }) {
     companies,
     selectedCompany,
     user,
+    fetchData,
     setSelectedCompany,
     loading,
     fetchPublishedBlogs,

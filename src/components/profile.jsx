@@ -8,7 +8,13 @@ const ProfilePage = () => {
   const [password, setPassword] = useState({ currentPassword: "", newPassword: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState('');
-  const { user, loading, setLoading } = useBlog();
+  const { user, loading, setLoading,fetchData } = useBlog();
+
+
+
+  useEffect(()=>{
+    fetchData()
+  },[])
 
   const handleChange = (e) => {
     setPassword({ ...password, [e.target.name]: e.target.value });
