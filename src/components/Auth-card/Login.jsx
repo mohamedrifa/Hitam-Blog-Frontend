@@ -16,7 +16,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const api_url = 'http://localhost:5000/api';
+    const api_url = import.meta.env.VITE_API_URL;
 
     try {
       setLoading(true);
@@ -63,12 +63,6 @@ const Login = () => {
           >
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </div>
-        </div>
-
-        <div className="text-right text-sm">
-          <a href="#" className="text-[#018002] hover:underline">
-            Forgot password?
-          </a>
         </div>
 
         <button

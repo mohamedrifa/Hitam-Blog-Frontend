@@ -17,11 +17,11 @@ function HomePage() {
   async function fetchBlogs() {
     setLoading(true); // Show loading spinner
     try {
-      const api_url = "http://localhost:5000/api";
+      const api_url = import.meta.env.VITE_API_URL;
       const id = localStorage.getItem("userId");
       const response = await axios.get(`${api_url}/blogs/all?user_id=${id}`);
       const blogdata = await response.data;
-      console.log(blogdata);
+      console.log("Data",blogdata);
       setBlogs(blogdata);
     } catch (e) {
       console.error(e);
