@@ -41,7 +41,7 @@ const Signup = () => {
       password: form.password
     };
 
-    const api_url = import.meta.env.VITE_API_URL
+    const api_url = import.meta.env.VITE_API_URL;
 
     try {
       setLoading(true);

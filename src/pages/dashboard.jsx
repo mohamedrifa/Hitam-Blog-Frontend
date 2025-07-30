@@ -35,7 +35,8 @@ const Dashboard = () => {
 
   async function fetchBlogs() {
     try {
-      const response = await axios.get("http://localhost:5000/api/blogs");
+      const api_url = import.meta.env.VITE_API_URL;
+      const response = await axios.get(`${api_url}/blogs`);
       const blogdata = response.data.blogs || response.data;
       setBlogs(blogdata);
     } catch (e) {

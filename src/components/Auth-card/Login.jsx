@@ -65,12 +65,6 @@ const Login = () => {
           </div>
         </div>
 
-        <div className="text-right text-sm">
-          <a href="#" className="text-[#018002] hover:underline">
-            Forgot password?
-          </a>
-        </div>
-
         <button
           type="submit"
           disabled={loading}

@@ -22,7 +22,7 @@ const ProfilePage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const api_url = process.env.REACT_APP_API_URL;
+    const api_url = import.meta.env.VITE_API_URL;
     setError(null);
     setSuccess('');
 
