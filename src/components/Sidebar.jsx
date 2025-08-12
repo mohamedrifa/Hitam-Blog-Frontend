@@ -1,31 +1,34 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { PenTool, FileText, BarChart3, Building2, Home, X } from 'lucide-react';
+import { PenTool, FileText, BarChart3, Building2, Home, Briefcase, X } from 'lucide-react';
 import { useBlog } from '../context/BlogContext';
-import { clsx } from 'clsx';
+import clsx from 'clsx'; // ✅ default import (not { clsx })
 
 function Sidebar({ onClose }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const {
-    companies,
-    selectedCompany,
-    setSelectedCompany,
-  } = useBlog();
 
+  // ✅ safe fallback if BlogProvider isn’t mounted yet
+  const blog = (typeof useBlog === 'function') ? useBlog() : null;
+  const {
+    companies = [],
+    selectedCompany = null,
+    setSelectedCompany = () => {},
+  } = blog || {};
+
+  // ✅ add Jobs link
   const menuItems = [
     { id: 'home', label: 'Home', icon: Home, path: '/app' },
     { id: 'new-post', label: 'New Post', icon: PenTool, path: '/app/new-post' },
     { id: 'drafts', label: 'Drafts', icon: FileText, path: '/app/drafts' },
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3, path: '/app/dashboard' },
+    { id: 'jobs', label: 'Jobs', icon: Briefcase, path: '/app/jobs' }, // ✅
   ];
 
   const handleCompanyFilter = (company) => {
     const isSelected = selectedCompany?.code === company.code;
     setSelectedCompany(isSelected ? null : company);
-    if (location.pathname !== '/app') {
-      navigate('/app');
-    }
+    if (!location.pathname.startsWith('/app')) navigate('/app');
     onClose?.();
   };
 
@@ -47,16 +50,11 @@ function Sidebar({ onClose }) {
           </h1>
           <p className="text-sm text-gray-500 mt-1">Manage your content</p>
           {selectedCompany && (
-            <p className="text-sm text-[#018002] mt-1">
-              Filtered: {selectedCompany.name}
-            </p>
+            <p className="text-sm text-[#018002] mt-1">Filtered: {selectedCompany.name}</p>
           )}
         </div>
         {onClose && (
-          <button
-            className="lg:hidden text-gray-500 hover:text-gray-700"
-            onClick={onClose}
-          >
+          <button className="lg:hidden text-gray-500 hover:text-gray-700" onClick={onClose}>
             <X size={20} />
           </button>
         )}
@@ -67,17 +65,19 @@ function Sidebar({ onClose }) {
         <nav className="space-y-2">
           {menuItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname === item.path;
+            // ✅ mark active for nested routes too (/app/jobs/123)
+            const isActive =
+              location.pathname === item.path ||
+              location.pathname.startsWith(item.path + '/');
 
             return (
               <div
                 key={item.id}
                 className={clsx(
                   'flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-colors',
-                  {
-                    'bg-[#f5c600]/20 text-[#018002] font-medium': isActive,
-                    'text-gray-700 hover:bg-[#f5c600]/10': !isActive,
-                  }
+                  isActive
+                    ? 'bg-[#f5c600]/20 text-[#018002] font-medium'
+                    : 'text-gray-700 hover:bg-[#f5c600]/10'
                 )}
                 onClick={() => handleNavigate(item.path)}
               >
@@ -129,9 +129,7 @@ function Sidebar({ onClose }) {
 
       {/* Footer */}
       <div className="p-4 border-t border-gray-200 text-center">
-        <p className="text-xs text-gray-500">
-          © 2025 Hitam Groups. All rights reserved.
-        </p>
+        <p className="text-xs text-gray-500">© 2025 Hitam Groups. All rights reserved.</p>
       </div>
     </div>
   );

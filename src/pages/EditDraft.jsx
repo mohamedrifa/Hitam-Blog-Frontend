@@ -41,7 +41,8 @@ function EditDraft() {
 
   async function fetchBlog() {
     try {
-      const response = await axios.get(`http://localhost:5000/api/blogs/${draftId}`);
+      const api_url = import.meta.env.VITE_API_URL;
+      const response = await axios.get(`${api_url}/blogs/${draftId}`);
       const blog = response.data.blog;
       const matchedCompany = companies.find(data => data.code === blog.website_code);
       const draft = {
@@ -109,7 +110,7 @@ function EditDraft() {
       galleryImages: formData.galleryImages
     };
 
-    const api_url = 'http://localhost:5000/api';
+    const api_url = import.meta.env.VITE_API_URL;
     try {
       setLoading(true);
       setError('');
@@ -137,7 +138,7 @@ function EditDraft() {
       galleryImages: formData.galleryImages
     };
 
-    const api_url = 'http://localhost:5000/api';
+    const api_url = import.meta.env.VITE_API_URL;
     try {
       setLoading(true);
       setError('');

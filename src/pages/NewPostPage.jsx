@@ -39,7 +39,7 @@ function NewPostPage() {
 
   async function fetchData() {
     try {
-      const api_url = "http://localhost:5000/api";
+      const api_url = import.meta.env.VITE_API_URL;
       const id = localStorage.getItem("userId");
       const response = await axios.get(`${api_url}/auth/user/${id}`);
       const userData = response.data;
@@ -102,7 +102,7 @@ function NewPostPage() {
       galleryImages: formData.galleryImages
     };
 
-    const api_url = "http://localhost:5000/api";
+    const api_url = import.meta.env.VITE_API_URL;
     try {
       setLoading(true);
       setError('');
@@ -141,7 +141,7 @@ function NewPostPage() {
       galleryImages: formData.galleryImages
     };
 
-    const api_url = "http://localhost:5000/api";
+    const api_url = import.meta.env.VITE_API_URL;
     try {
       setLoading(true);
       setError('');

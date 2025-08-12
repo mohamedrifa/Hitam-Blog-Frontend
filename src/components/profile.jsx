@@ -8,7 +8,13 @@ const ProfilePage = () => {
   const [password, setPassword] = useState({ currentPassword: "", newPassword: "" });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState('');
-  const { user, loading, setLoading } = useBlog();
+  const { user, loading, setLoading,fetchData } = useBlog();
+
+
+
+  useEffect(()=>{
+    fetchData()
+  },[])
 
   const handleChange = (e) => {
     setPassword({ ...password, [e.target.name]: e.target.value });
@@ -16,7 +22,7 @@ const ProfilePage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const api_url = "http://localhost:5000/api";
+    const api_url = import.meta.env.VITE_API_URL;
     setError(null);
     setSuccess('');
 

@@ -18,7 +18,8 @@ function DraftPreview() {
 
   async function fetchBlog() {
     try {
-      const response = await axios.get(`http://localhost:5000/api/blogs/${draftId}`);
+      const api_url = import.meta.env.VITE_API_URL;
+      const response = await axios.get(`${api_url}/blogs/${draftId}`);
       const blog = await response.data;
       setDraft(blog.blog);
     } catch (err) {
@@ -57,7 +58,8 @@ function DraftPreview() {
   const handleDelete = async () => {
     if (window.confirm('Are you sure you want to delete this draft? This action cannot be undone.')) {
       try {
-        await axios.delete(`http://localhost:5000/api/blogs/${draftId}`);
+        const api_url = import.meta.env.VITE_API_URL;
+        await axios.delete(`${api_url}/blogs/${draftId}`);
       } catch (err) {
         console.error('Error deleting blog:', err);
       } finally {
