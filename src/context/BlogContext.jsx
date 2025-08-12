@@ -53,9 +53,6 @@ export function BlogProvider({ children }) {
       
       const blogdata=await response.data
 
-      
-      
-      
       setPublish(blogdata)
     } catch (e) {
       console.error(e)
