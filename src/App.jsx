@@ -32,7 +32,7 @@ function App() {
             <Route path="draft/:draftId" element={<ProtectorRoute element={<DraftPreview />} />} />
             <Route path="dashboard" element={<ProtectorRoute element={<Dashboard />} />} />
             <Route path="profile" element={<ProtectorRoute element={<Profile />} />} />
-              <Route path="jobs" element={<ProtectorRoute element={<JobsAdmin />} />} />
+            <Route path="jobs" element={<ProtectorRoute element={<JobsAdmin />} />} />
 
           </Route>
         </Routes>

@@ -3,10 +3,11 @@ import React, { useEffect, useState } from "react";
 const JOB_TYPES = ["Full-time", "Part-time", "Contract", "Internship"];
 const SALARY_BANDS = ["Below 20k", "20k-50k", "50k-80k", "80k-1L", "1L+"];
 const EXPERIENCE_LEVELS = ["Fresher", "1-3 years", "3-5 years", "5+ years"];
+const COMPANIES = ["Hitam New Gen", "Hitam Vidhya", "Hitam Digital", "Hitam Edge Labs", "Hitam Astro Path", "Hitam Astro Peeth", "Hitam Fabulous", "Hitam EcoBliss", "Hitam Nidhisaar"];
 
 const EMPTY = {
   jobTitle: "",
-  company: "",
+  company: "Hitam New Gen",
   location: "",
   jobDescription: "",
   jobType: "Full-time",
@@ -40,10 +41,10 @@ export default function JobForm({ initial = null, onCancel, onSubmit, loading })
   const validate = () => {
     const errs = {};
     if (!form.jobTitle?.trim()) errs.jobTitle = "Job title is required";
-    if (!form.company?.trim()) errs.company = "Company is required";
     if (!form.location?.trim()) errs.location = "Location is required";
     if (!form.jobDescription?.trim()) errs.jobDescription = "Description is required";
 
+    if (!COMPANIES.includes(form.company)) errs.company = "Select a valid company";
     if (!JOB_TYPES.includes(form.jobType)) errs.jobType = "Select a valid job type";
     if (!SALARY_BANDS.includes(form.salary)) errs.salary = "Select a valid salary band";
     if (!EXPERIENCE_LEVELS.includes(form.experience)) errs.experience = "Select a valid experience level";
@@ -77,13 +78,16 @@ export default function JobForm({ initial = null, onCancel, onSubmit, loading })
         {/* Company */}
         <div>
           <label className="block text-sm font-medium text-gray-700">Company</label>
-          <input
+          <select
             name="company"
             value={form.company}
             onChange={handleChange}
-            className={`mt-1 w-full rounded-md border ${errors.company ? "border-red-500" : "border-gray-300"} p-2 focus:outline-none focus:ring-2 focus:ring-emerald-600`}
-            placeholder="e.g., Hitam Digital"
-          />
+            className={`mt-1 w-full rounded-md border ${errors.company ? "border-red-500" : "border-gray-300"} p-2 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600`}
+          >
+            {COMPANIES.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
           {errors.company && <p className="text-xs text-red-600 mt-1">{errors.company}</p>}
         </div>
 
